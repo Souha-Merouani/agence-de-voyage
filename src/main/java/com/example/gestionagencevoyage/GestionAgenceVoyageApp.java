@@ -1,23 +1,36 @@
 package com.example.gestionagencevoyage;
 
+import com.example.gestionagencevoyage.home.Home;
 import javafx.application.Application;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Scene;
 import javafx.stage.Stage;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.ConfigurableApplicationContext;
+import org.springframework.context.annotation.Configuration;
 
 import java.io.IOException;
 
+@Configuration
+@SpringBootApplication
 public class GestionAgenceVoyageApp extends Application {
-    @Override
-    public void start(Stage stage) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(GestionAgenceVoyageApp.class.getResource("gestion-agence-voyage-view.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 320, 240);
-        stage.setTitle("Hello!");
-        stage.setScene(scene);
-        stage.show();
-    }
+    private ConfigurableApplicationContext configurableApplicationContext;
 
     public static void main(String[] args) {
-        launch();
+        launch(args);
+    }
+
+    @Override
+    public void start(Stage stage) throws IOException {
+        Home.loadView(stage);
+    }
+
+    @Override
+    public void init() throws Exception {
+        this.configurableApplicationContext = SpringApplication.run(GestionAgenceVoyageApp.class);
+    }
+
+    @Override
+    public void stop() throws Exception {
+        this.configurableApplicationContext.close();
     }
 }
