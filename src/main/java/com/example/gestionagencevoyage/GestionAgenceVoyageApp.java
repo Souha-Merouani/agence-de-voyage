@@ -10,10 +10,11 @@ import org.springframework.context.annotation.Configuration;
 
 import java.io.IOException;
 
+
 @Configuration
 @SpringBootApplication
 public class GestionAgenceVoyageApp extends Application {
-    private ConfigurableApplicationContext configurableApplicationContext;
+    private static ConfigurableApplicationContext configurableApplicationContext;
 
     public static void main(String[] args) {
         launch(args);
@@ -25,12 +26,17 @@ public class GestionAgenceVoyageApp extends Application {
     }
 
     @Override
-    public void init() throws Exception {
+    public void init() {
         this.configurableApplicationContext = SpringApplication.run(GestionAgenceVoyageApp.class);
     }
 
     @Override
-    public void stop() throws Exception {
+    public void stop() {
         this.configurableApplicationContext.close();
     }
+
+    public static ConfigurableApplicationContext getConfigurableApplicationContext() {
+        return configurableApplicationContext;
+    }
+
 }
