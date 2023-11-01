@@ -15,18 +15,23 @@
                         <PropertyValueFactory property="id" />
                     </cellValueFactory>
                 </TableColumn>
-                <TableColumn prefWidth="150.0" text="First Name">
-                    <cellValueFactory>
-                        <PropertyValueFactory property="prenom" />
-                    </cellValueFactory>
-                </TableColumn>
-                <TableColumn prefWidth="150.0" text="Last Name">
+                <TableColumn prefWidth="150.0" text="Nom">
                     <cellValueFactory>
                         <PropertyValueFactory property="nom" />
                     </cellValueFactory>
                 </TableColumn>
+                <TableColumn prefWidth="150.0" text="Prenom">
+                    <cellValueFactory>
+                        <PropertyValueFactory property="prenom" />
+                    </cellValueFactory>
+                </TableColumn>
+            <TableColumn prefWidth="150.0" text="Action">
+               <cellValueFactory>
+                  <PropertyValueFactory property="action" />
+               </cellValueFactory>
+            </TableColumn>
             </columns>
         </TableView>
-        <Button layoutX="266.0" layoutY="350.0" mnemonicParsing="false" onAction="#loadUsers" text="Load Users" />
+        <Button layoutX="266.0" layoutY="361.0" mnemonicParsing="false" onAction="#loadUsers" text="Load Users" />
     </children>
 </AnchorPane>

@@ -15,7 +15,7 @@ public class PopulateDataBase implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
-        for (int i = 1; i <= 10; i++) {
+        for (int i = 1; i <= 30; i++) {
             UserEntity user = new UserEntity();
             user.setNom("User" + i);
             user.setPrenom("LastName" + i);
