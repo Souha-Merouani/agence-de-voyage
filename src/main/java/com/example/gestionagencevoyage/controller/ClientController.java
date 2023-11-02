@@ -9,8 +9,8 @@ import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
+import javafx.scene.layout.HBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -28,6 +28,9 @@ public class ClientController implements Initializable {
     @Autowired
     private ClientRepository clientRepository;
 
+    private boolean isGenerateActionButton = false;
+    private ClientEntity clientToUpdate; // Store the client being updated
+
     @FXML
     private TableView<ClientEntity> clientList;
 
@@ -41,33 +44,28 @@ public class ClientController implements Initializable {
     private TextField formulaireAjoutTelephone;
     @FXML
     private TextField formulaireAjoutEmail;
+    @FXML
+    public Button clientFormButton;
+    @FXML
+    public Label formLabel;
 
     private Stage addClientStage;
 
-    /**
-     * Initializes the controller.
-     *
-     * @param location   The location used to resolve relative paths for the root object.
-     * @param resources  The resources used to localize the root object.
-     */
     @Override
     public void initialize(URL location, ResourceBundle resources) {
+        if (!isGenerateActionButton) {
+            configureActionColumn();
+            isGenerateActionButton = true;
+        }
         fetchAllClient();
     }
 
-    /**
-     * Event handler for adding a new client.
-     *
-     * @param event  The ActionEvent triggered when the "Ajouter Client" button is clicked.
-     */
     @FXML
     void addClient(ActionEvent event) {
+        clientToUpdate = null; // Reset the clientToUpdate for adding a new client
         openAddClientForm();
     }
 
-    /**
-     * Opens the "Add Client" form as a modal dialog.
-     */
     private void openAddClientForm() {
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/gestion_client/formulaire_ajout_client.fxml")));
@@ -78,23 +76,28 @@ public class ClientController implements Initializable {
             addClientStage.initModality(Modality.WINDOW_MODAL);
             addClientStage.initOwner(clientList.getScene().getWindow());
 
-            Scene scene = new Scene(root);
-            addClientStage.setTitle("Ajout d'un nouveau Client");
-            addClientStage.setScene(scene);
+            String currentButtonName = clientToUpdate != null ? "Modifier" : "Ajouter";
+            addClientStage.setTitle(currentButtonName + " un Client");
+            formLabel.setText(currentButtonName + " un Client");
 
+            if (clientToUpdate != null) {
+                formulaireAjoutNom.setText(clientToUpdate.getNom());
+                formulaireAjoutPrenom.setText(clientToUpdate.getPrenom());
+                formulaireAjoutAdresse.setText(clientToUpdate.getAdresse());
+                formulaireAjoutTelephone.setText(clientToUpdate.getNumeroTelephone());
+                formulaireAjoutEmail.setText(clientToUpdate.getEmail());
+            }
+            clientFormButton.setOnAction(clientToUpdate != null ? this::formUpdateClient : this::formAddClient);
+            clientFormButton.setText(currentButtonName);
+            addClientStage.setScene(new Scene(root));
             addClientStage.showAndWait();
-            // After the form is closed, refresh the client list
             fetchAllClient();
         } catch (IOException e) {
             e.printStackTrace();
         }
     }
 
-    /**
-     * Event handler for saving a new client from the "Add Client" form.
-     *
-     * @param actionEvent  The ActionEvent triggered when the "Save" button is clicked on the form.
-     */
+
     @FXML
     public void formAddClient(ActionEvent actionEvent) {
         String nomValue = formulaireAjoutNom.getText();
@@ -106,21 +109,82 @@ public class ClientController implements Initializable {
         ClientEntity newClient = new ClientEntity(nomValue, prenomValue, adresseValue, telephoneValue, emailValue);
         clientRepository.save(newClient);
 
+        clearFormFields();
+        addClientStage.close();
+    }
+
+    @FXML
+    public void formUpdateClient(ActionEvent actionEvent) {
+        if (clientToUpdate != null) {
+            String nomValue = formulaireAjoutNom.getText();
+            String prenomValue = formulaireAjoutPrenom.getText();
+            String adresseValue = formulaireAjoutAdresse.getText();
+            String telephoneValue = formulaireAjoutTelephone.getText();
+            String emailValue = formulaireAjoutEmail.getText();
+
+            clientToUpdate.setNom(nomValue);
+            clientToUpdate.setPrenom(prenomValue);
+            clientToUpdate.setAdresse(adresseValue);
+            clientToUpdate.setNumeroTelephone(telephoneValue);
+            clientToUpdate.setEmail(emailValue);
+
+            clientRepository.save(clientToUpdate);
+            clientToUpdate = null; // Reset the clientToUpdate
+
+            clearFormFields();
+            addClientStage.close();
+        }
+    }
+
+    private void configureActionColumn() {
+        TableColumn<ClientEntity, Integer> actionColumn = new TableColumn<>("Action");
+        actionColumn.setSortable(false);
+
+        actionColumn.setCellFactory(param -> new TableCell<ClientEntity, Integer>() {
+            final Button deleteButton = new Button("Supprimer");
+            final Button updateButton = new Button("Modifier");
+
+            {
+                deleteButton.setOnAction(event -> deleteClient(getTableView().getItems().get(getIndex())));
+                updateButton.setOnAction(event -> updateClient(getTableView().getItems().get(getIndex())));
+            }
+
+            @Override
+            protected void updateItem(Integer item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty) {
+                    setGraphic(null);
+                } else {
+                    HBox buttonBox = new HBox(deleteButton, updateButton);
+                    buttonBox.setSpacing(5);
+                    setGraphic(buttonBox);
+                }
+            }
+        });
+
+        clientList.getColumns().add(actionColumn);
+    }
+
+    private void deleteClient(ClientEntity client) {
+        clientRepository.delete(client);
+        fetchAllClient();
+    }
+
+    private void clearFormFields() {
         formulaireAjoutNom.clear();
         formulaireAjoutPrenom.clear();
         formulaireAjoutAdresse.clear();
         formulaireAjoutTelephone.clear();
         formulaireAjoutEmail.clear();
-
-        // Close the Add Client form after saving
-        addClientStage.close();
     }
 
-    /**
-     * Fetches all clients from the database and populates the clientList TableView.
-     */
+    private void updateClient(ClientEntity client) {
+        clientToUpdate = client;
+        openAddClientForm();
+    }
+
     private void fetchAllClient() {
-        List<ClientEntity> users = clientRepository.findAll();
-        clientList.getItems().setAll(users);
+        List<ClientEntity> clients = clientRepository.findAll();
+        clientList.getItems().setAll(clients);
     }
 }

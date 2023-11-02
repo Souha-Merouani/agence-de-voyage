@@ -1,53 +1,47 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.control.TableView?>
-<?import javafx.scene.control.TableColumn?>
-<?import javafx.scene.control.cell.PropertyValueFactory?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.AnchorPane?>
 
-<AnchorPane xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.example.gestionagencevoyage.controller.ClientController">
+<AnchorPane xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.gestionagencevoyage.controller.ClientController">
     <children>
-        <TableView fx:id="clientList" layoutX="30.0" layoutY="65.0" prefHeight="200.0" prefWidth="526.0">
+        <TableView fx:id="clientList" layoutX="30.0" layoutY="65.0" prefHeight="200.0" prefWidth="669.0">
             <columns>
                 <TableColumn prefWidth="75.0" text="ID">
                     <cellValueFactory>
-                        <PropertyValueFactory property="id"/>
+                        <PropertyValueFactory property="id" />
                     </cellValueFactory>
                 </TableColumn>
                 <TableColumn prefWidth="75.0" text="Nom">
                     <cellValueFactory>
-                        <PropertyValueFactory property="nom"/>
+                        <PropertyValueFactory property="nom" />
                     </cellValueFactory>
                 </TableColumn>
                 <TableColumn prefWidth="75.0" text="Prénom">
                     <cellValueFactory>
-                        <PropertyValueFactory property="prenom"/>
+                        <PropertyValueFactory property="prenom" />
                     </cellValueFactory>
                 </TableColumn>
                 <TableColumn prefWidth="75.0" text="Adresse">
                     <cellValueFactory>
-                        <PropertyValueFactory property="adresse"/>
+                        <PropertyValueFactory property="adresse" />
                     </cellValueFactory>
                 </TableColumn>
                 <TableColumn prefWidth="75.0" text="Téléphone">
                     <cellValueFactory>
-                        <PropertyValueFactory property="numeroTelephone"/>
+                        <PropertyValueFactory property="numeroTelephone" />
                     </cellValueFactory>
                 </TableColumn>
                 <TableColumn prefWidth="75.0" text="Email">
                     <cellValueFactory>
-                        <PropertyValueFactory property="email"/>
-                    </cellValueFactory>
-                </TableColumn>
-                <TableColumn prefWidth="75.0" text="Action">
-                    <cellValueFactory>
-                        <PropertyValueFactory property="action"/>
+                        <PropertyValueFactory property="email" />
                     </cellValueFactory>
                 </TableColumn>
             </columns>
         </TableView>
-        <Button layoutX="31.0" layoutY="18.0" mnemonicParsing="false" onAction="#addClient" text="Ajouter Client"/>
+        <Button layoutX="31.0" layoutY="18.0" mnemonicParsing="false" onAction="#addClient" text="Ajouter Client" />
     </children>
 </AnchorPane>
