@@ -21,57 +21,12 @@
                     <tabs>
                         <Tab id="pane_gestion_client" text="Gestion Client">
                             <content>
-                                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
-                                    <children>
-                                        <TableView fx:id="clientList" layoutX="30.0" layoutY="65.0" prefHeight="200.0"
-                                                   prefWidth="526.0">
-                                            <columns>
-                                                <TableColumn prefWidth="75.0" text="ID">
-                                                    <cellValueFactory>
-                                                        <PropertyValueFactory property="id"/>
-                                                    </cellValueFactory>
-                                                </TableColumn>
-                                                <TableColumn prefWidth="75.0" text="Nom">
-                                                    <cellValueFactory>
-                                                        <PropertyValueFactory property="nom"/>
-                                                    </cellValueFactory>
-                                                </TableColumn>
-                                                <TableColumn prefWidth="75.0" text="Prénom">
-                                                    <cellValueFactory>
-                                                        <PropertyValueFactory property="prenom"/>
-                                                    </cellValueFactory>
-                                                </TableColumn>
-                                                <TableColumn prefWidth="75.0" text="Adresse">
-                                                    <cellValueFactory>
-                                                        <PropertyValueFactory property="adresse"/>
-                                                    </cellValueFactory>
-                                                </TableColumn>
-                                                <TableColumn prefWidth="75.0" text="Téléphone">
-                                                    <cellValueFactory>
-                                                        <PropertyValueFactory property="numeroTelephone"/>
-                                                    </cellValueFactory>
-                                                </TableColumn>
-                                                <TableColumn prefWidth="75.0" text="Email">
-                                                    <cellValueFactory>
-                                                        <PropertyValueFactory property="email"/>
-                                                    </cellValueFactory>
-                                                </TableColumn>
-                                                <TableColumn prefWidth="75.0" text="Action">
-                                                    <cellValueFactory>
-                                                        <PropertyValueFactory property="action"/>
-                                                    </cellValueFactory>
-                                                </TableColumn>
-                                            </columns>
-                                        </TableView>
-                                        <Button layoutX="31.0" layoutY="18.0" mnemonicParsing="false"
-                                                onAction="#addClient" text="Ajouter Client"/>
-                                    </children>
-                                </AnchorPane>
+                                <fx:include source="gestion_client.fxml" />
                             </content>
                         </Tab>
                         <Tab id="pane_gestion_voyage" text="Gestion Voyage">
                             <content>
-                                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0"/>
+                                <fx:include source="gestion_voyage.fxml" />
                             </content>
                         </Tab>
                     </tabs>
