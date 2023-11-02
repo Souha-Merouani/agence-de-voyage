@@ -44,16 +44,30 @@ public class ClientController implements Initializable {
 
     private Stage addClientStage;
 
+    /**
+     * Initializes the controller.
+     *
+     * @param location   The location used to resolve relative paths for the root object.
+     * @param resources  The resources used to localize the root object.
+     */
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         fetchAllClient();
     }
 
+    /**
+     * Event handler for adding a new client.
+     *
+     * @param event  The ActionEvent triggered when the "Ajouter Client" button is clicked.
+     */
     @FXML
     void addClient(ActionEvent event) {
         openAddClientForm();
     }
 
+    /**
+     * Opens the "Add Client" form as a modal dialog.
+     */
     private void openAddClientForm() {
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/gestion_client/formulaire_ajout_client.fxml")));
@@ -76,6 +90,11 @@ public class ClientController implements Initializable {
         }
     }
 
+    /**
+     * Event handler for saving a new client from the "Add Client" form.
+     *
+     * @param actionEvent  The ActionEvent triggered when the "Save" button is clicked on the form.
+     */
     @FXML
     public void formAddClient(ActionEvent actionEvent) {
         String nomValue = formulaireAjoutNom.getText();
@@ -97,6 +116,9 @@ public class ClientController implements Initializable {
         addClientStage.close();
     }
 
+    /**
+     * Fetches all clients from the database and populates the clientList TableView.
+     */
     private void fetchAllClient() {
         List<ClientEntity> users = clientRepository.findAll();
         clientList.getItems().setAll(users);
