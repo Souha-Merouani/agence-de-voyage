@@ -11,6 +11,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.HBox;
+import javafx.scene.text.Text;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,6 +25,7 @@ import java.util.ResourceBundle;
 
 @Component
 public class ClientController implements Initializable {
+
 
     @Autowired
     private ClientRepository clientRepository;
@@ -48,6 +50,18 @@ public class ClientController implements Initializable {
     public Button clientFormButton;
     @FXML
     public Label formLabel;
+    @FXML
+    public Text detailNom;
+    @FXML
+    public Text detailPrenom;
+    @FXML
+    public Text detailAdresse;
+    @FXML
+    public Text detailTelephone;
+    @FXML
+    public Text detailEmail;
+    @FXML
+    public Button detailBtnFermer;
 
     private Stage addClientStage;
 
@@ -68,7 +82,7 @@ public class ClientController implements Initializable {
 
     private void openAddClientForm() {
         try {
-            FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/gestion_client/formulaire_ajout_client.fxml")));
+            FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/gestion_client/formulaire_client.fxml")));
             fxmlLoader.setControllerFactory(GestionAgenceVoyageApp.getConfigurableApplicationContext()::getBean);
             Parent root = fxmlLoader.load();
 
@@ -136,17 +150,46 @@ public class ClientController implements Initializable {
         }
     }
 
+    private void viewClientDetails(ClientEntity client) {
+        try {
+            FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/gestion_client/detail_client.fxml")));
+            fxmlLoader.setControllerFactory(GestionAgenceVoyageApp.getConfigurableApplicationContext()::getBean);
+            Parent root = fxmlLoader.load();
+
+            Stage detailsStage = new Stage();
+            detailsStage.initModality(Modality.WINDOW_MODAL);
+            detailsStage.initOwner(clientList.getScene().getWindow());
+            detailsStage.setTitle("Détails du Client");
+
+            // Inject the client information into the details view
+            detailNom.setText(client.getNom());
+            detailPrenom.setText(client.getPrenom());
+            detailAdresse.setText(client.getAdresse());
+            detailTelephone.setText(client.getNumeroTelephone());
+            detailEmail.setText(client.getEmail());
+
+            detailBtnFermer.setOnAction(event -> detailsStage.close());
+            detailsStage.setScene(new Scene(root));
+            detailsStage.showAndWait();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+
     private void configureActionColumn() {
         TableColumn<ClientEntity, Integer> actionColumn = new TableColumn<>("Action");
         actionColumn.setSortable(false);
 
         actionColumn.setCellFactory(param -> new TableCell<ClientEntity, Integer>() {
-            final Button deleteButton = new Button("Supprimer");
+            final Button detailButton = new Button("Détail");
             final Button updateButton = new Button("Modifier");
+            final Button deleteButton = new Button("Supprimer");
 
             {
-                deleteButton.setOnAction(event -> deleteClient(getTableView().getItems().get(getIndex())));
+                detailButton.setOnAction(event -> viewClientDetails(getTableView().getItems().get(getIndex())));
                 updateButton.setOnAction(event -> updateClient(getTableView().getItems().get(getIndex())));
+                deleteButton.setOnAction(event -> deleteClient(getTableView().getItems().get(getIndex())));
             }
 
             @Override
@@ -155,7 +198,7 @@ public class ClientController implements Initializable {
                 if (empty) {
                     setGraphic(null);
                 } else {
-                    HBox buttonBox = new HBox(deleteButton, updateButton);
+                    HBox buttonBox = new HBox(detailButton, updateButton, deleteButton);
                     buttonBox.setSpacing(5);
                     setGraphic(buttonBox);
                 }
