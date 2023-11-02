@@ -56,7 +56,7 @@ public class ClientController implements Initializable {
 
     private void openAddClientForm() {
         try {
-            FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/formulaire_ajout_client.fxml")));
+            FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/gestion_client/formulaire_ajout_client.fxml")));
             fxmlLoader.setControllerFactory(GestionAgenceVoyageApp.getConfigurableApplicationContext()::getBean);
             Parent root = fxmlLoader.load();
 

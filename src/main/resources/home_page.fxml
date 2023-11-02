@@ -21,7 +21,7 @@
                     <tabs>
                         <Tab id="pane_gestion_client" text="Gestion Client">
                             <content>
-                                <fx:include source="gestion_client.fxml" />
+                                <fx:include source="gestion_client/gestion_client.fxml" />
                             </content>
                         </Tab>
                         <Tab id="pane_gestion_voyage" text="Gestion Voyage">
