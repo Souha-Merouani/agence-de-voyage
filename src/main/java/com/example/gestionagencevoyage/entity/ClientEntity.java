@@ -16,6 +16,17 @@ public class ClientEntity {
     private String numeroTelephone;
     private String email;
 
+    public ClientEntity() {
+    }
+
+    public ClientEntity(String nom, String prenom, String adresse, String numeroTelephone, String email) {
+        this.nom = nom;
+        this.prenom = prenom;
+        this.adresse = adresse;
+        this.numeroTelephone = numeroTelephone;
+        this.email = email;
+    }
+
     public Long getId() {
         return id;
     }
