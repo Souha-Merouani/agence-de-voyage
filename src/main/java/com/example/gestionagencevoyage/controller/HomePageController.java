@@ -1,8 +1,9 @@
-package com.example.gestionagencevoyage.home;
+package com.example.gestionagencevoyage.controller;
 
 import com.example.gestionagencevoyage.GestionAgenceVoyageApp;
-import com.example.gestionagencevoyage.entity.UserEntity;
-import com.example.gestionagencevoyage.repository.UserRepository;
+import com.example.gestionagencevoyage.entity.ClientEntity;
+import com.example.gestionagencevoyage.repository.ClientRepository;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
@@ -20,17 +21,23 @@ import java.util.Objects;
 import java.util.ResourceBundle;
 
 @Component
-public class Home implements Initializable {
+public class HomePageController implements Initializable {
 
     @Autowired
-    private UserRepository userRepository;
+    private ClientRepository clientRepository;
 
     @FXML
-    private TableView<UserEntity> userTable;
+    private TableView<ClientEntity> clientList;
 
     private void loadUsers() {
-        List<UserEntity> users = userRepository.findAll();
-        userTable.getItems().setAll(users);
+        List<ClientEntity> users = clientRepository.findAll();
+        clientList.getItems().setAll(users);
+    }
+
+
+    @FXML
+    void addClient(ActionEvent event) {
+
     }
 
     @Override
@@ -39,12 +46,11 @@ public class Home implements Initializable {
     }
 
     public static void loadView(Stage stage) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(Home.class.getResource("/home/home.fxml")));
+        FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(HomePageController.class.getResource("/home_page.fxml")));
         fxmlLoader.setControllerFactory(GestionAgenceVoyageApp.getConfigurableApplicationContext()::getBean);
         Parent view = fxmlLoader.load();
         stage.setScene(new Scene(view));
         stage.show();
     }
-
 
 }

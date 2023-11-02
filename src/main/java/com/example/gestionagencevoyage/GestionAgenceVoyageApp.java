@@ -1,6 +1,6 @@
 package com.example.gestionagencevoyage;
 
-import com.example.gestionagencevoyage.home.Home;
+import com.example.gestionagencevoyage.controller.HomePageController;
 import javafx.application.Application;
 import javafx.stage.Stage;
 import org.springframework.boot.SpringApplication;
@@ -22,7 +22,7 @@ public class GestionAgenceVoyageApp extends Application {
 
     @Override
     public void start(Stage stage) throws IOException {
-        Home.loadView(stage);
+        HomePageController.loadView(stage);
     }
 
     @Override

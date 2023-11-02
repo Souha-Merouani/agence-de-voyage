@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<SplitPane dividerPositions="0.09045226130653267" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity"
+           minWidth="-Infinity" orientation="VERTICAL" prefHeight="400.0" prefWidth="661.0"
+           xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.example.gestionagencevoyage.controller.HomePageController">
+    <items>
+        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="100.0" prefWidth="160.0"/>
+        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="100.0" prefWidth="160.0">
+            <children>
+                <TabPane prefHeight="359.0" prefWidth="659.0" tabClosingPolicy="UNAVAILABLE">
+                    <tabs>
+                        <Tab id="pane_gestion_client" text="Gestion Client">
+                            <content>
+                                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                                    <children>
+                                        <TableView fx:id="clientList" layoutX="30.0" layoutY="65.0" prefHeight="200.0"
+                                                   prefWidth="526.0">
+                                            <columns>
+                                                <TableColumn prefWidth="75.0" text="ID">
+                                                    <cellValueFactory>
+                                                        <PropertyValueFactory property="id"/>
+                                                    </cellValueFactory>
+                                                </TableColumn>
+                                                <TableColumn prefWidth="75.0" text="Nom">
+                                                    <cellValueFactory>
+                                                        <PropertyValueFactory property="nom"/>
+                                                    </cellValueFactory>
+                                                </TableColumn>
+                                                <TableColumn prefWidth="75.0" text="Prénom">
+                                                    <cellValueFactory>
+                                                        <PropertyValueFactory property="prenom"/>
+                                                    </cellValueFactory>
+                                                </TableColumn>
+                                                <TableColumn prefWidth="75.0" text="Adresse">
+                                                    <cellValueFactory>
+                                                        <PropertyValueFactory property="adresse"/>
+                                                    </cellValueFactory>
+                                                </TableColumn>
+                                                <TableColumn prefWidth="75.0" text="Téléphone">
+                                                    <cellValueFactory>
+                                                        <PropertyValueFactory property="numeroTelephone"/>
+                                                    </cellValueFactory>
+                                                </TableColumn>
+                                                <TableColumn prefWidth="75.0" text="Email">
+                                                    <cellValueFactory>
+                                                        <PropertyValueFactory property="email"/>
+                                                    </cellValueFactory>
+                                                </TableColumn>
+                                                <TableColumn prefWidth="75.0" text="Action">
+                                                    <cellValueFactory>
+                                                        <PropertyValueFactory property="action"/>
+                                                    </cellValueFactory>
+                                                </TableColumn>
+                                            </columns>
+                                        </TableView>
+                                        <Button layoutX="31.0" layoutY="18.0" mnemonicParsing="false"
+                                                onAction="#addClient" text="Ajouter Client"/>
+                                    </children>
+                                </AnchorPane>
+                            </content>
+                        </Tab>
+                        <Tab id="pane_gestion_voyage" text="Gestion Voyage">
+                            <content>
+                                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0"/>
+                            </content>
+                        </Tab>
+                    </tabs>
+                </TabPane>
+            </children>
+        </AnchorPane>
+    </items>
+</SplitPane>

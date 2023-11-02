@@ -1,9 +1,9 @@
 package com.example.gestionagencevoyage.repository;
 
-import com.example.gestionagencevoyage.entity.UserEntity;
+import com.example.gestionagencevoyage.entity.ClientEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 @Repository
-public interface UserRepository extends JpaRepository<UserEntity, Long> {
+public interface ClientRepository extends JpaRepository<ClientEntity, Long> {
 }
