@@ -35,15 +35,15 @@ public class ClientController implements Initializable {
     private TableView<ClientEntity> clientList;
 
     @FXML
-    private TextField formulaireAjoutNom;
+    private TextField clientNameTextField;
     @FXML
-    private TextField formulaireAjoutPrenom;
+    private TextField clientSurnameTextField;
     @FXML
-    private TextField formulaireAjoutAdresse;
+    private TextField clientAddressTextField;
     @FXML
-    private TextField formulaireAjoutTelephone;
+    private TextField clientPhoneNumberTextField;
     @FXML
-    private TextField formulaireAjoutEmail;
+    private TextField clientEmailTextField;
     @FXML
     public Button clientFormButton;
     @FXML
@@ -81,11 +81,11 @@ public class ClientController implements Initializable {
             formLabel.setText(currentButtonName + " un Client");
 
             if (clientToUpdate != null) {
-                formulaireAjoutNom.setText(clientToUpdate.getNom());
-                formulaireAjoutPrenom.setText(clientToUpdate.getPrenom());
-                formulaireAjoutAdresse.setText(clientToUpdate.getAdresse());
-                formulaireAjoutTelephone.setText(clientToUpdate.getNumeroTelephone());
-                formulaireAjoutEmail.setText(clientToUpdate.getEmail());
+                clientNameTextField.setText(clientToUpdate.getNom());
+                clientSurnameTextField.setText(clientToUpdate.getPrenom());
+                clientAddressTextField.setText(clientToUpdate.getAdresse());
+                clientPhoneNumberTextField.setText(clientToUpdate.getNumeroTelephone());
+                clientEmailTextField.setText(clientToUpdate.getEmail());
             }
             clientFormButton.setOnAction(clientToUpdate != null ? this::formUpdateClient : this::formAddClient);
             clientFormButton.setText(currentButtonName);
@@ -100,11 +100,11 @@ public class ClientController implements Initializable {
 
     @FXML
     public void formAddClient(ActionEvent actionEvent) {
-        String nomValue = formulaireAjoutNom.getText();
-        String prenomValue = formulaireAjoutPrenom.getText();
-        String adresseValue = formulaireAjoutAdresse.getText();
-        String telephoneValue = formulaireAjoutTelephone.getText();
-        String emailValue = formulaireAjoutEmail.getText();
+        String nomValue = clientNameTextField.getText();
+        String prenomValue = clientSurnameTextField.getText();
+        String adresseValue = clientAddressTextField.getText();
+        String telephoneValue = clientPhoneNumberTextField.getText();
+        String emailValue = clientEmailTextField.getText();
 
         ClientEntity newClient = new ClientEntity(nomValue, prenomValue, adresseValue, telephoneValue, emailValue);
         clientRepository.save(newClient);
@@ -116,11 +116,11 @@ public class ClientController implements Initializable {
     @FXML
     public void formUpdateClient(ActionEvent actionEvent) {
         if (clientToUpdate != null) {
-            String nomValue = formulaireAjoutNom.getText();
-            String prenomValue = formulaireAjoutPrenom.getText();
-            String adresseValue = formulaireAjoutAdresse.getText();
-            String telephoneValue = formulaireAjoutTelephone.getText();
-            String emailValue = formulaireAjoutEmail.getText();
+            String nomValue = clientNameTextField.getText();
+            String prenomValue = clientSurnameTextField.getText();
+            String adresseValue = clientAddressTextField.getText();
+            String telephoneValue = clientPhoneNumberTextField.getText();
+            String emailValue = clientEmailTextField.getText();
 
             clientToUpdate.setNom(nomValue);
             clientToUpdate.setPrenom(prenomValue);
@@ -171,11 +171,11 @@ public class ClientController implements Initializable {
     }
 
     private void clearFormFields() {
-        formulaireAjoutNom.clear();
-        formulaireAjoutPrenom.clear();
-        formulaireAjoutAdresse.clear();
-        formulaireAjoutTelephone.clear();
-        formulaireAjoutEmail.clear();
+        clientNameTextField.clear();
+        clientSurnameTextField.clear();
+        clientAddressTextField.clear();
+        clientPhoneNumberTextField.clear();
+        clientEmailTextField.clear();
     }
 
     private void updateClient(ClientEntity client) {

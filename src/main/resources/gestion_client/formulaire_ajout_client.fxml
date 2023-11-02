@@ -14,15 +14,15 @@
             <Font size="24.0" />
          </font>
       </Label>
-      <TextField fx:id="formulaireAjoutNom" layoutX="238.0" layoutY="99.0" />
+      <TextField fx:id="clientNameTextField" layoutX="238.0" layoutY="99.0" />
       <Label layoutX="192.0" layoutY="103.0" text="Nom" />
-      <TextField fx:id="formulaireAjoutPrenom" layoutX="238.0" layoutY="134.0" />
+      <TextField fx:id="clientSurnameTextField" layoutX="238.0" layoutY="134.0" />
       <Label layoutX="177.0" layoutY="138.0" text="Prénom" />
-      <TextField fx:id="formulaireAjoutAdresse" layoutX="238.0" layoutY="169.0" />
+      <TextField fx:id="clientAddressTextField" layoutX="238.0" layoutY="169.0" />
       <Label layoutX="177.0" layoutY="173.0" text="Adresse" />
-      <TextField fx:id="formulaireAjoutTelephone" layoutX="239.0" layoutY="206.0" />
+      <TextField fx:id="clientPhoneNumberTextField" layoutX="239.0" layoutY="206.0" />
       <Label layoutX="163.0" layoutY="210.0" text="Téléphone" />
-      <TextField fx:id="formulaireAjoutEmail" layoutX="239.0" layoutY="241.0" />
+      <TextField fx:id="clientEmailTextField" layoutX="239.0" layoutY="241.0" />
       <Label layoutX="190.0" layoutY="245.0" text="Email" />
       <Button fx:id="clientFormButton" layoutX="287.0" layoutY="301.0" mnemonicParsing="false" text="Ajouter" />
    </children>
