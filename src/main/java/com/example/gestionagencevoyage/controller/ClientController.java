@@ -25,17 +25,13 @@ import java.util.ResourceBundle;
 
 @Component
 public class ClientController implements Initializable {
-
-
     @Autowired
     private ClientRepository clientRepository;
 
-    private boolean isGenerateActionButton = false;
-    private ClientEntity clientToUpdate; // Store the client being updated
+    private ClientEntity clientToUpdate;
 
     @FXML
     private TableView<ClientEntity> clientList;
-
     @FXML
     private TextField clientNameTextField;
     @FXML
@@ -47,40 +43,43 @@ public class ClientController implements Initializable {
     @FXML
     private TextField clientEmailTextField;
     @FXML
-    public Button clientFormButton;
+    private Button clientFormButton;
     @FXML
-    public Label formLabel;
+    private Label formLabel;
     @FXML
-    public Text detailNom;
+    private Text detailNom;
     @FXML
-    public Text detailPrenom;
+    private Text detailPrenom;
     @FXML
-    public Text detailAdresse;
+    private Text detailAdresse;
     @FXML
-    public Text detailTelephone;
+    private Text detailTelephone;
     @FXML
-    public Text detailEmail;
+    private Text detailEmail;
     @FXML
-    public Button detailBtnFermer;
+    private Button detailBtnFermer;
 
     private Stage addClientStage;
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        if (!isGenerateActionButton) {
-            configureActionColumn();
-            isGenerateActionButton = true;
-        }
+        configureActionColumn();
         fetchAllClient();
     }
 
     @FXML
-    void addClient(ActionEvent event) {
-        clientToUpdate = null; // Reset the clientToUpdate for adding a new client
-        openAddClientForm();
+    public void addClient() {
+        clientToUpdate = null;
+        openAddClientForm("Ajouter", null);
     }
 
-    private void openAddClientForm() {
+    @FXML
+    public void updateClient(ClientEntity client) {
+        clientToUpdate = client;
+        openAddClientForm("Modifier", client);
+    }
+
+    private void openAddClientForm(String title, ClientEntity client) {
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/gestion_client/formulaire_client.fxml")));
             fxmlLoader.setControllerFactory(GestionAgenceVoyageApp.getConfigurableApplicationContext()::getBean);
@@ -90,19 +89,22 @@ public class ClientController implements Initializable {
             addClientStage.initModality(Modality.WINDOW_MODAL);
             addClientStage.initOwner(clientList.getScene().getWindow());
 
-            String currentButtonName = clientToUpdate != null ? "Modifier" : "Ajouter";
-            addClientStage.setTitle(currentButtonName + " un Client");
-            formLabel.setText(currentButtonName + " un Client");
+            addClientStage.setTitle(title + " un Client");
+            formLabel.setText(title + " un Client");
+            clientFormButton.setText(title);
 
-            if (clientToUpdate != null) {
-                clientNameTextField.setText(clientToUpdate.getNom());
-                clientSurnameTextField.setText(clientToUpdate.getPrenom());
-                clientAddressTextField.setText(clientToUpdate.getAdresse());
-                clientPhoneNumberTextField.setText(clientToUpdate.getNumeroTelephone());
-                clientEmailTextField.setText(clientToUpdate.getEmail());
+            if (client != null) {
+                fillClientFormFields(client);
             }
-            clientFormButton.setOnAction(clientToUpdate != null ? this::formUpdateClient : this::formAddClient);
-            clientFormButton.setText(currentButtonName);
+
+            clientFormButton.setOnAction(event -> {
+                if (clientToUpdate != null) {
+                    formUpdateClient();
+                } else {
+                    formAddClient();
+                }
+            });
+
             addClientStage.setScene(new Scene(root));
             addClientStage.showAndWait();
             fetchAllClient();
@@ -111,9 +113,16 @@ public class ClientController implements Initializable {
         }
     }
 
+    private void fillClientFormFields(ClientEntity client) {
+        clientNameTextField.setText(client.getNom());
+        clientSurnameTextField.setText(client.getPrenom());
+        clientAddressTextField.setText(client.getAdresse());
+        clientPhoneNumberTextField.setText(client.getNumeroTelephone());
+        clientEmailTextField.setText(client.getEmail());
+    }
 
     @FXML
-    public void formAddClient(ActionEvent actionEvent) {
+    public void formAddClient() {
         String nomValue = clientNameTextField.getText();
         String prenomValue = clientSurnameTextField.getText();
         String adresseValue = clientAddressTextField.getText();
@@ -128,7 +137,7 @@ public class ClientController implements Initializable {
     }
 
     @FXML
-    public void formUpdateClient(ActionEvent actionEvent) {
+    public void formUpdateClient() {
         if (clientToUpdate != null) {
             String nomValue = clientNameTextField.getText();
             String prenomValue = clientSurnameTextField.getText();
@@ -149,33 +158,6 @@ public class ClientController implements Initializable {
             addClientStage.close();
         }
     }
-
-    private void viewClientDetails(ClientEntity client) {
-        try {
-            FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/gestion_client/detail_client.fxml")));
-            fxmlLoader.setControllerFactory(GestionAgenceVoyageApp.getConfigurableApplicationContext()::getBean);
-            Parent root = fxmlLoader.load();
-
-            Stage detailsStage = new Stage();
-            detailsStage.initModality(Modality.WINDOW_MODAL);
-            detailsStage.initOwner(clientList.getScene().getWindow());
-            detailsStage.setTitle("Détails du Client");
-
-            // Inject the client information into the details view
-            detailNom.setText(client.getNom());
-            detailPrenom.setText(client.getPrenom());
-            detailAdresse.setText(client.getAdresse());
-            detailTelephone.setText(client.getNumeroTelephone());
-            detailEmail.setText(client.getEmail());
-
-            detailBtnFermer.setOnAction(event -> detailsStage.close());
-            detailsStage.setScene(new Scene(root));
-            detailsStage.showAndWait();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-
 
     private void configureActionColumn() {
         TableColumn<ClientEntity, Integer> actionColumn = new TableColumn<>("Action");
@@ -208,6 +190,32 @@ public class ClientController implements Initializable {
         clientList.getColumns().add(actionColumn);
     }
 
+    private void viewClientDetails(ClientEntity client) {
+        try {
+            FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/gestion_client/detail_client.fxml")));
+            fxmlLoader.setControllerFactory(GestionAgenceVoyageApp.getConfigurableApplicationContext()::getBean);
+            Parent root = fxmlLoader.load();
+
+            Stage detailsStage = new Stage();
+            detailsStage.initModality(Modality.WINDOW_MODAL);
+            detailsStage.initOwner(clientList.getScene().getWindow());
+            detailsStage.setTitle("Détails du Client");
+
+            // Inject the client information into the details view
+            detailNom.setText(client.getNom());
+            detailPrenom.setText(client.getPrenom());
+            detailAdresse.setText(client.getAdresse());
+            detailTelephone.setText(client.getNumeroTelephone());
+            detailEmail.setText(client.getEmail());
+
+            detailBtnFermer.setOnAction(event -> detailsStage.close());
+            detailsStage.setScene(new Scene(root));
+            detailsStage.showAndWait();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
     private void deleteClient(ClientEntity client) {
         clientRepository.delete(client);
         fetchAllClient();
@@ -219,11 +227,6 @@ public class ClientController implements Initializable {
         clientAddressTextField.clear();
         clientPhoneNumberTextField.clear();
         clientEmailTextField.clear();
-    }
-
-    private void updateClient(ClientEntity client) {
-        clientToUpdate = client;
-        openAddClientForm();
     }
 
     private void fetchAllClient() {
