@@ -1,10 +1,9 @@
 package com.example.gestionagencevoyage.controller;
 
-import com.example.gestionagencevoyage.GestionAgenceVoyageApp;
 import com.example.gestionagencevoyage.entity.ClientEntity;
 import com.example.gestionagencevoyage.repository.ClientRepository;
+import com.example.gestionagencevoyage.utils.Utils;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
@@ -19,7 +18,6 @@ import org.springframework.stereotype.Component;
 import java.io.IOException;
 import java.net.URL;
 import java.util.List;
-import java.util.Objects;
 import java.util.ResourceBundle;
 
 @Component
@@ -78,9 +76,7 @@ public class ClientController implements Initializable {
 
     private void showClientForm(String title, ClientEntity client) {
         try {
-            FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/gestion_client/formulaire_client.fxml")));
-            fxmlLoader.setControllerFactory(GestionAgenceVoyageApp.getConfigurableApplicationContext()::getBean);
-            Parent root = fxmlLoader.load();
+            Parent root = Utils.loadFxml("/gestion_client/formulaire_client.fxml");
 
             addClientStage = new Stage();
             addClientStage.initModality(Modality.WINDOW_MODAL);
@@ -195,9 +191,7 @@ public class ClientController implements Initializable {
 
     private void viewClientDetails(ClientEntity client) {
         try {
-            FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/gestion_client/detail_client.fxml")));
-            fxmlLoader.setControllerFactory(GestionAgenceVoyageApp.getConfigurableApplicationContext()::getBean);
-            Parent root = fxmlLoader.load();
+            Parent root = Utils.loadFxml("/gestion_client/detail_client.fxml");
 
             Stage detailsStage = new Stage();
             detailsStage.initModality(Modality.WINDOW_MODAL);
