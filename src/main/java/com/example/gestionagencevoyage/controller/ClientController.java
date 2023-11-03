@@ -2,13 +2,13 @@ package com.example.gestionagencevoyage.controller;
 
 import com.example.gestionagencevoyage.entity.ClientEntity;
 import com.example.gestionagencevoyage.repository.ClientRepository;
-import com.example.gestionagencevoyage.utils.Utils;
+import com.example.gestionagencevoyage.utils.ActionColumnUtil;
+import com.example.gestionagencevoyage.utils.GestionVoyageUtils;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
-import javafx.scene.layout.HBox;
 import javafx.scene.text.Text;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
@@ -27,6 +27,7 @@ public class ClientController implements Initializable {
 
     private ClientEntity clientToEdit;
     private Stage addClientStage;
+    private boolean isConfigureActionColumn = false;
 
     @FXML
     private TableView<ClientEntity> clientList;
@@ -59,7 +60,10 @@ public class ClientController implements Initializable {
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        configureActionColumn();
+        if (!isConfigureActionColumn) {
+            configureActionColumn();
+            isConfigureActionColumn = true;
+        }
         loadAllClients();
     }
 
@@ -76,7 +80,7 @@ public class ClientController implements Initializable {
 
     private void showClientForm(String title, ClientEntity client) {
         try {
-            Parent root = Utils.loadFxml("/gestion_client/formulaire_client.fxml");
+            Parent root = GestionVoyageUtils.loadFxml("/gestion_client/formulaire_client.fxml");
 
             addClientStage = new Stage();
             addClientStage.initModality(Modality.WINDOW_MODAL);
@@ -159,39 +163,30 @@ public class ClientController implements Initializable {
     }
 
     private void configureActionColumn() {
-        TableColumn<ClientEntity, Integer> actionColumn = new TableColumn<>("Action");
-        actionColumn.setSortable(false);
-
-        actionColumn.setCellFactory(param -> new TableCell<ClientEntity, Integer>() {
-            final Button detailButton = new Button("Détail");
-            final Button editButton = new Button("Modifier");
-            final Button deleteButton = new Button("Supprimer");
-
-            {
-                detailButton.setOnAction(event -> viewClientDetails(getTableView().getItems().get(getIndex())));
-                editButton.setOnAction(event -> openEditClientForm(getTableView().getItems().get(getIndex())));
-                deleteButton.setOnAction(event -> deleteClient(getTableView().getItems().get(getIndex())));
+        TableColumn<ClientEntity, Void> actionColumn = ActionColumnUtil.create("Action", new ActionColumnUtil.ActionCallback<ClientEntity>() {
+            @Override
+            public void onDetail(ClientEntity item) {
+                viewClientDetails(item);
             }
 
             @Override
-            protected void updateItem(Integer item, boolean empty) {
-                super.updateItem(item, empty);
-                if (empty) {
-                    setGraphic(null);
-                } else {
-                    HBox buttonBox = new HBox(detailButton, editButton, deleteButton);
-                    buttonBox.setSpacing(5);
-                    setGraphic(buttonBox);
-                }
+            public void onEdit(ClientEntity item) {
+                openEditClientForm(item);
+            }
+
+            @Override
+            public void onDelete(ClientEntity item) {
+                deleteClient(item);
             }
         });
 
         clientList.getColumns().add(actionColumn);
     }
 
+
     private void viewClientDetails(ClientEntity client) {
         try {
-            Parent root = Utils.loadFxml("/gestion_client/detail_client.fxml");
+            Parent root = GestionVoyageUtils.loadFxml("/gestion_client/detail_client.fxml");
 
             Stage detailsStage = new Stage();
             detailsStage.initModality(Modality.WINDOW_MODAL);

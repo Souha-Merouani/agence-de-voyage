@@ -7,10 +7,10 @@ import javafx.scene.Parent;
 import java.io.IOException;
 import java.util.Objects;
 
-public class Utils {
+public class GestionVoyageUtils {
 
     public static Parent loadFxml(String fxmlPath) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(Utils.class.getResource(fxmlPath)));
+        FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(GestionVoyageUtils.class.getResource(fxmlPath)));
         fxmlLoader.setControllerFactory(GestionAgenceVoyageApp.getConfigurableApplicationContext()::getBean);
         return fxmlLoader.load();
     }

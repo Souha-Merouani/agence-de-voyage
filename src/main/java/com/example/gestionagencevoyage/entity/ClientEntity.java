@@ -74,4 +74,16 @@ public class ClientEntity {
     public void setEmail(String email) {
         this.email = email;
     }
+
+    @Override
+    public String toString() {
+        return "ClientEntity{" +
+                "id=" + id +
+                ", nom='" + nom + '\'' +
+                ", prenom='" + prenom + '\'' +
+                ", adresse='" + adresse + '\'' +
+                ", numeroTelephone='" + numeroTelephone + '\'' +
+                ", email='" + email + '\'' +
+                '}';
+    }
 }
