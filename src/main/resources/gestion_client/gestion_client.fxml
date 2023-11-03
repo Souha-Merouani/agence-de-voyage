@@ -42,6 +42,6 @@
                 </TableColumn>
             </columns>
         </TableView>
-        <Button layoutX="31.0" layoutY="18.0" mnemonicParsing="false" onAction="#addClient" text="Ajouter un client" />
+        <Button layoutX="31.0" layoutY="18.0" mnemonicParsing="false" onAction="#openAddClientForm" text="Ajouter un client" />
     </children>
 </AnchorPane>

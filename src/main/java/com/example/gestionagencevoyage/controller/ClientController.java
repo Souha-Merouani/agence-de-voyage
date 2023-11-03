@@ -3,7 +3,6 @@ package com.example.gestionagencevoyage.controller;
 import com.example.gestionagencevoyage.GestionAgenceVoyageApp;
 import com.example.gestionagencevoyage.entity.ClientEntity;
 import com.example.gestionagencevoyage.repository.ClientRepository;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
@@ -28,7 +27,8 @@ public class ClientController implements Initializable {
     @Autowired
     private ClientRepository clientRepository;
 
-    private ClientEntity clientToUpdate;
+    private ClientEntity clientToEdit;
+    private Stage addClientStage;
 
     @FXML
     private TableView<ClientEntity> clientList;
@@ -59,27 +59,24 @@ public class ClientController implements Initializable {
     @FXML
     private Button detailBtnFermer;
 
-    private Stage addClientStage;
-
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         configureActionColumn();
-        fetchAllClient();
+        loadAllClients();
     }
 
     @FXML
-    public void addClient() {
-        clientToUpdate = null;
-        openAddClientForm("Ajouter", null);
+    public void openAddClientForm() {
+        clientToEdit = null;
+        showClientForm("Ajouter", null);
     }
 
-    @FXML
-    public void updateClient(ClientEntity client) {
-        clientToUpdate = client;
-        openAddClientForm("Modifier", client);
+    public void openEditClientForm(ClientEntity client) {
+        clientToEdit = client;
+        showClientForm("Modifier", client);
     }
 
-    private void openAddClientForm(String title, ClientEntity client) {
+    private void showClientForm(String title, ClientEntity client) {
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/gestion_client/formulaire_client.fxml")));
             fxmlLoader.setControllerFactory(GestionAgenceVoyageApp.getConfigurableApplicationContext()::getBean);
@@ -98,16 +95,16 @@ public class ClientController implements Initializable {
             }
 
             clientFormButton.setOnAction(event -> {
-                if (clientToUpdate != null) {
-                    formUpdateClient();
+                if (clientToEdit != null) {
+                    updateClient();
                 } else {
-                    formAddClient();
+                    addClient();
                 }
             });
 
             addClientStage.setScene(new Scene(root));
             addClientStage.showAndWait();
-            fetchAllClient();
+            loadAllClients();
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -121,8 +118,7 @@ public class ClientController implements Initializable {
         clientEmailTextField.setText(client.getEmail());
     }
 
-    @FXML
-    public void formAddClient() {
+    public void addClient() {
         String nomValue = clientNameTextField.getText();
         String prenomValue = clientSurnameTextField.getText();
         String adresseValue = clientAddressTextField.getText();
@@ -136,27 +132,34 @@ public class ClientController implements Initializable {
         addClientStage.close();
     }
 
-    @FXML
-    public void formUpdateClient() {
-        if (clientToUpdate != null) {
+    public void updateClient() {
+        if (clientToEdit != null) {
             String nomValue = clientNameTextField.getText();
             String prenomValue = clientSurnameTextField.getText();
             String adresseValue = clientAddressTextField.getText();
             String telephoneValue = clientPhoneNumberTextField.getText();
             String emailValue = clientEmailTextField.getText();
 
-            clientToUpdate.setNom(nomValue);
-            clientToUpdate.setPrenom(prenomValue);
-            clientToUpdate.setAdresse(adresseValue);
-            clientToUpdate.setNumeroTelephone(telephoneValue);
-            clientToUpdate.setEmail(emailValue);
+            clientToEdit.setNom(nomValue);
+            clientToEdit.setPrenom(prenomValue);
+            clientToEdit.setAdresse(adresseValue);
+            clientToEdit.setNumeroTelephone(telephoneValue);
+            clientToEdit.setEmail(emailValue);
 
-            clientRepository.save(clientToUpdate);
-            clientToUpdate = null; // Reset the clientToUpdate
+            clientRepository.save(clientToEdit);
+            clientToEdit = null;
 
             clearFormFields();
             addClientStage.close();
         }
+    }
+
+    private void clearFormFields() {
+        clientNameTextField.clear();
+        clientSurnameTextField.clear();
+        clientAddressTextField.clear();
+        clientPhoneNumberTextField.clear();
+        clientEmailTextField.clear();
     }
 
     private void configureActionColumn() {
@@ -165,12 +168,12 @@ public class ClientController implements Initializable {
 
         actionColumn.setCellFactory(param -> new TableCell<ClientEntity, Integer>() {
             final Button detailButton = new Button("Détail");
-            final Button updateButton = new Button("Modifier");
+            final Button editButton = new Button("Modifier");
             final Button deleteButton = new Button("Supprimer");
 
             {
                 detailButton.setOnAction(event -> viewClientDetails(getTableView().getItems().get(getIndex())));
-                updateButton.setOnAction(event -> updateClient(getTableView().getItems().get(getIndex())));
+                editButton.setOnAction(event -> openEditClientForm(getTableView().getItems().get(getIndex())));
                 deleteButton.setOnAction(event -> deleteClient(getTableView().getItems().get(getIndex())));
             }
 
@@ -180,7 +183,7 @@ public class ClientController implements Initializable {
                 if (empty) {
                     setGraphic(null);
                 } else {
-                    HBox buttonBox = new HBox(detailButton, updateButton, deleteButton);
+                    HBox buttonBox = new HBox(detailButton, editButton, deleteButton);
                     buttonBox.setSpacing(5);
                     setGraphic(buttonBox);
                 }
@@ -201,7 +204,6 @@ public class ClientController implements Initializable {
             detailsStage.initOwner(clientList.getScene().getWindow());
             detailsStage.setTitle("Détails du Client");
 
-            // Inject the client information into the details view
             detailNom.setText(client.getNom());
             detailPrenom.setText(client.getPrenom());
             detailAdresse.setText(client.getAdresse());
@@ -218,18 +220,10 @@ public class ClientController implements Initializable {
 
     private void deleteClient(ClientEntity client) {
         clientRepository.delete(client);
-        fetchAllClient();
+        loadAllClients();
     }
 
-    private void clearFormFields() {
-        clientNameTextField.clear();
-        clientSurnameTextField.clear();
-        clientAddressTextField.clear();
-        clientPhoneNumberTextField.clear();
-        clientEmailTextField.clear();
-    }
-
-    private void fetchAllClient() {
+    private void loadAllClients() {
         List<ClientEntity> clients = clientRepository.findAll();
         clientList.getItems().setAll(clients);
     }
