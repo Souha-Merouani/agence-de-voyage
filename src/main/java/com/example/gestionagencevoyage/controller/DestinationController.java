@@ -1,6 +1,8 @@
 package com.example.gestionagencevoyage.controller;
 
 import com.example.gestionagencevoyage.entity.DestinationEntity;
+import com.example.gestionagencevoyage.entity.PaysEnum;
+import com.example.gestionagencevoyage.entity.TypeVoyageEnum;
 import com.example.gestionagencevoyage.repository.DestinationRepository;
 import com.example.gestionagencevoyage.utils.ActionColumnUtil;
 import com.example.gestionagencevoyage.utils.GestionVoyageUtils;
@@ -24,15 +26,19 @@ import org.springframework.stereotype.Component;
 import java.io.File;
 import java.io.IOException;
 import java.net.URL;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.ResourceBundle;
 
 @Component
 public class DestinationController implements Initializable {
 
+
     @Autowired
     private DestinationRepository destinationRepository;
     private Stage destinationFormStage;
+    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
     @FXML
     public TableView<DestinationEntity> destinationList;
     @FXML
@@ -48,9 +54,40 @@ public class DestinationController implements Initializable {
     @FXML
     private ImageView imageCarousel;
     @FXML
+    public ChoiceBox<TypeVoyageEnum> destinationTypeChoiseBox;
+    @FXML
+    public ChoiceBox<PaysEnum> destinationPaysChoiseBox;
+    @FXML
+    public DatePicker destinationDateDebutDatePiker;
+    @FXML
+    public DatePicker destinationDateFinDatePiker;
+    @FXML
+    public TextField destinationCapaciteTextField;
+    @FXML
+    public TextField destinationPrixParPersonneTextField;
+
+    @FXML
     public Label detailNomDestination;
     @FXML
     public Label detailDescriptionDestination;
+    @FXML
+    public Label detailTypeDestination;
+    @FXML
+    public Label detailPaysDestination;
+    @FXML
+    public Label detailDateDebutDestination;
+    @FXML
+    public Label detailDateFinDestination;
+    @FXML
+    public Label detailCapaciteDestination;
+    @FXML
+    public Label detailPlaceDispoDestination;
+    @FXML
+    public Label detailPrixDestination;
+    @FXML
+    public Button detailBtnFermer;
+
+
     private int currentImageIndex = 0;
     private String[] images;
 
@@ -115,6 +152,15 @@ public class DestinationController implements Initializable {
             formLabel.setText(title + " une Destination");
             destinationFormButton.setText(title);
 
+            // Get the values of the PaysEnum and convert them to an observable list
+            ObservableList<PaysEnum> paysList = FXCollections.observableArrayList(PaysEnum.values());
+            // Set the items for the ChoiceBox
+            destinationPaysChoiseBox.setItems(paysList);
+            // Get the values of the PaysEnum and convert them to an observable list
+            ObservableList<TypeVoyageEnum> typeVoyageList = FXCollections.observableArrayList(TypeVoyageEnum.values());
+            // Set the items for the ChoiceBox
+            destinationTypeChoiseBox.setItems(typeVoyageList);
+
             if (destination != null) {
                 // If updating, populate the form with the destination's data.
                 destinationToEdit = destination;
@@ -136,6 +182,12 @@ public class DestinationController implements Initializable {
     private void fillDestinationFormFields(DestinationEntity destination) {
         destinationNameTextField.setText(destination.getNom());
         destinationDescriptionTextField.setText(destination.getDescription());
+        destinationTypeChoiseBox.setValue(destination.getTypeVoyage());
+        destinationPaysChoiseBox.setValue(destination.getPays());
+        destinationDateDebutDatePiker.setValue(destination.getDateDebut());
+        destinationDateFinDatePiker.setValue(destination.getDateFin());
+        destinationCapaciteTextField.setText(String.valueOf(destination.getCapacite()));
+        destinationPrixParPersonneTextField.setText(String.valueOf(destination.getPrixParPersonne()));
         // Populate the image list view.
         ObservableList<String> images = FXCollections.observableArrayList(destination.getImages());
         destinationImagesListView.setItems(images);
@@ -145,6 +197,12 @@ public class DestinationController implements Initializable {
     private void clearFormFields() {
         destinationNameTextField.clear();
         destinationDescriptionTextField.clear();
+        destinationTypeChoiseBox.setValue(null);
+        destinationPaysChoiseBox.setValue(null);
+        destinationDateDebutDatePiker.setValue(null);
+        destinationDateFinDatePiker.setValue(null);
+        destinationCapaciteTextField.clear();
+        destinationPrixParPersonneTextField.clear();
         destinationImagesListView.getItems().clear();
     }
 
@@ -152,10 +210,18 @@ public class DestinationController implements Initializable {
         // Get values from form fields.
         String name = destinationNameTextField.getText();
         String description = destinationDescriptionTextField.getText();
+        TypeVoyageEnum typeVoyage = destinationTypeChoiseBox.getValue();
+        PaysEnum pays = destinationPaysChoiseBox.getValue();
+        LocalDate dateDebut = destinationDateDebutDatePiker.getValue();
+        LocalDate dateFin = destinationDateFinDatePiker.getValue();
+        int capacite = Integer.parseInt(destinationCapaciteTextField.getText());
+        double prix = Double.parseDouble(destinationPrixParPersonneTextField.getText());
         List<String> images = destinationImagesListView.getItems();
 
         // Create a new destination entity and save it to the database.
-        DestinationEntity newDestination = new DestinationEntity(name, description, images);
+        DestinationEntity newDestination = new DestinationEntity(name, description, pays,
+                pays.getRegion(), typeVoyage, dateDebut, dateFin, capacite, capacite,
+                prix, images);
         destinationRepository.save(newDestination);
 
         // Clear form fields and close the stage.
@@ -168,11 +234,24 @@ public class DestinationController implements Initializable {
             // Get values from form fields.
             String name = destinationNameTextField.getText();
             String description = destinationDescriptionTextField.getText();
+            TypeVoyageEnum typeVoyage = destinationTypeChoiseBox.getValue();
+            PaysEnum pays = destinationPaysChoiseBox.getValue();
+            LocalDate dateDebut = destinationDateDebutDatePiker.getValue();
+            LocalDate dateFin = destinationDateFinDatePiker.getValue();
+            int capacite = Integer.parseInt(destinationCapaciteTextField.getText());
+            double prix = Double.parseDouble(destinationPrixParPersonneTextField.getText());
             List<String> images = destinationImagesListView.getItems();
 
             // Update the destination entity with new values and save it to the database.
             destinationToEdit.setNom(name);
             destinationToEdit.setDescription(description);
+            destinationToEdit.setPays(pays);
+            destinationToEdit.setRegion(pays.getRegion());
+            destinationToEdit.setTypeVoyage(typeVoyage);
+            destinationToEdit.setDateDebut(dateDebut);
+            destinationToEdit.setDateFin(dateFin);
+            destinationToEdit.setCapacite(capacite);
+            destinationToEdit.setPrixParPersonne(prix);
             destinationToEdit.setImages(images);
 
             destinationRepository.save(destinationToEdit);
@@ -245,23 +324,29 @@ public class DestinationController implements Initializable {
             Parent root = GestionVoyageUtils.loadFxml("/gestion_destination/detail_destination.fxml");
 
             // Create a new stage for the image carousel.
-            Stage imageCarouselStage = new Stage();
-            imageCarouselStage.initModality(Modality.WINDOW_MODAL);
-            imageCarouselStage.initOwner(destinationList.getScene().getWindow());
+            Stage detailDestination = new Stage();
+            detailDestination.initModality(Modality.WINDOW_MODAL);
+            detailDestination.initOwner(destinationList.getScene().getWindow());
 
             // Set the stage title.
-            imageCarouselStage.setTitle("Destination Images");
+            detailDestination.setTitle("Détail de la destination");
             detailNomDestination.setText(destinationEntity.getNom());
             detailDescriptionDestination.setText(destinationEntity.getDescription());
+            detailTypeDestination.setText(destinationEntity.getTypeVoyage().name());
+            detailPaysDestination.setText(destinationEntity.getPays().getNom() + " | " + destinationEntity.getPays().getRegion().getDisplayName());
+            detailDateDebutDestination.setText(destinationEntity.getDateDebut().format(formatter));
+            detailDateFinDestination.setText(destinationEntity.getDateFin().format(formatter));
+            detailCapaciteDestination.setText(String.valueOf(destinationEntity.getCapacite()));
+            detailPlaceDispoDestination.setText(String.valueOf(destinationEntity.getPlacesDisponibles()));
+            detailPrixDestination.setText(String.valueOf(destinationEntity.getPrixParPersonne()));
+            detailBtnFermer.setOnAction(event -> detailDestination.close());
             // Get the controller and pass the destination images to it.
             String[] destinationImages = destinationEntity.getImages().toArray(new String[0]);
             initialize(destinationImages);
-            imageCarouselStage.setOnCloseRequest(event -> {
-                currentImageIndex = 0;
-            });
+            detailDestination.setOnCloseRequest(event -> currentImageIndex = 0);
             // Set the scene and show the stage.
-            imageCarouselStage.setScene(new Scene(root));
-            imageCarouselStage.showAndWait();
+            detailDestination.setScene(new Scene(root));
+            detailDestination.showAndWait();
         } catch (IOException e) {
             e.printStackTrace();
         }
