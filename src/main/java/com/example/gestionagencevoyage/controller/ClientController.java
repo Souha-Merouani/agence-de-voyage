@@ -26,7 +26,7 @@ public class ClientController implements Initializable {
     private ClientRepository clientRepository;
 
     private ClientEntity clientToEdit;
-    private Stage addClientStage;
+    private Stage clientFormStage;
     private boolean isConfigureActionColumn = false;
 
     @FXML
@@ -102,12 +102,12 @@ public class ClientController implements Initializable {
             Parent root = GestionVoyageUtils.loadFxml("/gestion_client/formulaire_client.fxml");
 
             // Create a new stage for the client form.
-            addClientStage = new Stage();
-            addClientStage.initModality(Modality.WINDOW_MODAL);
-            addClientStage.initOwner(clientList.getScene().getWindow());
+            clientFormStage = new Stage();
+            clientFormStage.initModality(Modality.WINDOW_MODAL);
+            clientFormStage.initOwner(clientList.getScene().getWindow());
 
             // Set the stage title and form label.
-            addClientStage.setTitle(title + " un Client");
+            clientFormStage.setTitle(title + " un Client");
             formLabel.setText(title + " un Client");
             clientFormButton.setText(title);
 
@@ -125,8 +125,8 @@ public class ClientController implements Initializable {
             });
 
             // Set the scene and show the stage.
-            addClientStage.setScene(new Scene(root));
-            addClientStage.showAndWait();
+            clientFormStage.setScene(new Scene(root));
+            clientFormStage.showAndWait();
             loadAllClients();
         } catch (IOException e) {
             e.printStackTrace();
@@ -163,7 +163,7 @@ public class ClientController implements Initializable {
 
         // Clear form fields and close the stage.
         clearFormFields();
-        addClientStage.close();
+        clientFormStage.close();
     }
 
     /**
@@ -190,7 +190,7 @@ public class ClientController implements Initializable {
 
             // Clear form fields and close the stage.
             clearFormFields();
-            addClientStage.close();
+            clientFormStage.close();
         }
     }
 
