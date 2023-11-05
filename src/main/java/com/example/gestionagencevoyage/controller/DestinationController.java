@@ -12,6 +12,8 @@ import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.stage.FileChooser;
 import javafx.stage.Modality;
@@ -27,6 +29,7 @@ import java.util.ResourceBundle;
 
 @Component
 public class DestinationController implements Initializable {
+
     @Autowired
     private DestinationRepository destinationRepository;
     private Stage destinationFormStage;
@@ -42,6 +45,14 @@ public class DestinationController implements Initializable {
     public ListView<String> destinationImagesListView;
     @FXML
     public Button destinationFormButton;
+    @FXML
+    private ImageView imageCarousel;
+    @FXML
+    public Label detailNomDestination;
+    @FXML
+    public Label detailDescriptionDestination;
+    private int currentImageIndex = 0;
+    private String[] images;
 
     private boolean isConfigureActionColumn = false;
     private DestinationEntity destinationToEdit = null; // Track the destination to be edited.
@@ -178,7 +189,7 @@ public class DestinationController implements Initializable {
         TableColumn<DestinationEntity, Void> actionColumn = ActionColumnUtil.create("Action", new ActionColumnUtil.ActionCallback<DestinationEntity>() {
             @Override
             public void onDetail(DestinationEntity item) {
-                // Implement detail action.
+                viewDestinationDetails(item);
             }
 
             @Override
@@ -226,5 +237,57 @@ public class DestinationController implements Initializable {
     private void loadAllDestinations() {
         List<DestinationEntity> destinations = destinationRepository.findAll();
         destinationList.getItems().setAll(destinations);
+    }
+
+    private void viewDestinationDetails(DestinationEntity destinationEntity) {
+        try {
+            // Load the destination image carousel FXML file.
+            Parent root = GestionVoyageUtils.loadFxml("/gestion_destination/detail_destination.fxml");
+
+            // Create a new stage for the image carousel.
+            Stage imageCarouselStage = new Stage();
+            imageCarouselStage.initModality(Modality.WINDOW_MODAL);
+            imageCarouselStage.initOwner(destinationList.getScene().getWindow());
+
+            // Set the stage title.
+            imageCarouselStage.setTitle("Destination Images");
+            detailNomDestination.setText(destinationEntity.getNom());
+            detailDescriptionDestination.setText(destinationEntity.getDescription());
+            // Get the controller and pass the destination images to it.
+            String[] destinationImages = destinationEntity.getImages().toArray(new String[0]);
+            initialize(destinationImages);
+            imageCarouselStage.setOnCloseRequest(event -> {
+                currentImageIndex = 0;
+            });
+            // Set the scene and show the stage.
+            imageCarouselStage.setScene(new Scene(root));
+            imageCarouselStage.showAndWait();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void initialize(String[] images) {
+        this.images = images;
+        showImage(currentImageIndex);
+    }
+
+    @FXML
+    public void showNextImage() {
+        currentImageIndex = (currentImageIndex + 1) % images.length;
+        showImage(currentImageIndex);
+    }
+
+    @FXML
+    public void showPreviousImage() {
+        currentImageIndex = (currentImageIndex - 1 + images.length) % images.length;
+        showImage(currentImageIndex);
+    }
+
+    private void showImage(int index) {
+        if (images != null && images.length > 0) {
+            Image image = new Image("file:" + images[index]); // Load image from file
+            imageCarousel.setImage(image);
+        }
     }
 }
