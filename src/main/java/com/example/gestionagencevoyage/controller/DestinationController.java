@@ -130,10 +130,15 @@ public class DestinationController implements Initializable {
 
     @FXML
     public void handleDestinationFormButton(ActionEvent actionEvent) {
-        if (destinationToEdit != null) {
-            updateDestination();
+        String missingFields = getMissingFields();
+        if (missingFields.isEmpty()) {
+            if (destinationToEdit != null) {
+                updateDestination();
+            } else {
+                addDestination();
+            }
         } else {
-            addDestination();
+            showAlert("Les champs suivants sont obligatoires et manquants:\n" + missingFields);
         }
     }
 
@@ -374,5 +379,45 @@ public class DestinationController implements Initializable {
             Image image = new Image("file:" + images[index]); // Load image from file
             imageCarousel.setImage(image);
         }
+    }
+
+    private void showAlert(String missingFields) {
+        Alert alert = new Alert(Alert.AlertType.WARNING);
+        alert.setTitle("Champs obligatoires manquants");
+        alert.setHeaderText(null);
+        alert.setContentText("Veuillez remplir les champs obligatoires suivants:\n" + missingFields);
+        alert.showAndWait();
+    }
+
+    private String getMissingFields() {
+        StringBuilder missingFields = new StringBuilder();
+        if (destinationNameTextField.getText().isEmpty()) {
+            missingFields.append("  - Nom de la destination\n");
+        }
+        if (destinationDescriptionTextField.getText().isEmpty()) {
+            missingFields.append("  - Description de la destination\n");
+        }
+        if (destinationTypeChoiseBox.getValue() == null) {
+            missingFields.append("  - Type de voyage\n");
+        }
+        if (destinationPaysChoiseBox.getValue() == null) {
+            missingFields.append("  - Pays de destination\n");
+        }
+        if (destinationDateDebutDatePiker.getValue() == null) {
+            missingFields.append("  - Date de début\n");
+        }
+        if (destinationDateFinDatePiker.getValue() == null) {
+            missingFields.append("  - Date de fin\n");
+        }
+        if (destinationCapaciteTextField.getText().isEmpty()) {
+            missingFields.append("  - Capacité\n");
+        }
+        if (destinationPrixParPersonneTextField.getText().isEmpty()) {
+            missingFields.append("  - Prix par personne\n");
+        }
+        if (destinationImagesListView.getItems().isEmpty()) {
+            missingFields.append("  - Images de la destination\n");
+        }
+        return missingFields.toString().trim();
     }
 }
