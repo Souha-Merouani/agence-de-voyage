@@ -33,6 +33,8 @@ public class DestinationController implements Initializable {
     @FXML
     public TableView<DestinationEntity> destinationList;
     @FXML
+    public Label formLabel;
+    @FXML
     public TextField destinationNameTextField;
     @FXML
     public TextArea destinationDescriptionTextField;
@@ -42,6 +44,7 @@ public class DestinationController implements Initializable {
     public Button destinationFormButton;
 
     private boolean isConfigureActionColumn = false;
+    private DestinationEntity destinationToEdit = null; // Track the destination to be edited.
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
@@ -49,27 +52,13 @@ public class DestinationController implements Initializable {
             configureActionColumn();
             isConfigureActionColumn = true;
         }
-        loadAllDestination();
+        loadAllDestinations();
     }
 
     @FXML
-    public void openAddDestinationForm(ActionEvent actionEvent) throws IOException {
-        Parent root = GestionVoyageUtils.loadFxml("/gestion_destination/formulaire_destination.fxml");
-        destinationFormStage = new Stage();
-        destinationFormStage.initModality(Modality.WINDOW_MODAL);
-
-        destinationFormStage.setScene(new Scene(root));
-        destinationFormStage.showAndWait();
-    }
-
-    @FXML
-    public void addDestination(ActionEvent actionEvent) {
-        String destinationName = destinationNameTextField.getText();
-        String destinationDescription = destinationDescriptionTextField.getText();
-        ObservableList<String> images = destinationImagesListView.getItems();
-        DestinationEntity destinationEntity = new DestinationEntity(destinationName, destinationDescription, images);
-        destinationRepository.save(destinationEntity);
-        destinationFormStage.close();
+    public void openDestinationForm(ActionEvent actionEvent) throws IOException {
+        destinationToEdit = null; // Reset the destination to edit.
+        initForm("Ajouter", null);
     }
 
     @FXML
@@ -91,22 +80,115 @@ public class DestinationController implements Initializable {
         }
     }
 
-    /**
-     * Configures the action column for the client list.
-     */
+    @FXML
+    public void handleDestinationFormButton(ActionEvent actionEvent) {
+        if (destinationToEdit != null) {
+            updateDestination();
+        } else {
+            addDestination();
+        }
+    }
+
+    private void initForm(String title, DestinationEntity destination) {
+        try {
+            // Load the destination form FXML file.
+            Parent root = GestionVoyageUtils.loadFxml("/gestion_destination/formulaire_destination.fxml");
+
+            // Create a new stage for the destination form.
+            destinationFormStage = new Stage();
+            destinationFormStage.initModality(Modality.WINDOW_MODAL);
+            destinationFormStage.initOwner(destinationList.getScene().getWindow());
+
+            // Set the stage title and form label.
+            destinationFormStage.setTitle(title + " une Destination");
+            formLabel.setText(title + " une Destination");
+            destinationFormButton.setText(title);
+
+            if (destination != null) {
+                // If updating, populate the form with the destination's data.
+                destinationToEdit = destination;
+                fillDestinationFormFields(destination);
+            } else {
+                // If adding, clear the form fields.
+                clearFormFields();
+            }
+
+            // Set the scene and show the stage.
+            destinationFormStage.setScene(new Scene(root));
+            destinationFormStage.showAndWait();
+            loadAllDestinations();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    private void fillDestinationFormFields(DestinationEntity destination) {
+        destinationNameTextField.setText(destination.getNom());
+        destinationDescriptionTextField.setText(destination.getDescription());
+        // Populate the image list view.
+        ObservableList<String> images = FXCollections.observableArrayList(destination.getImages());
+        destinationImagesListView.setItems(images);
+        destinationImagesListView.setCellFactory(param -> new ImageListCell());
+    }
+
+    private void clearFormFields() {
+        destinationNameTextField.clear();
+        destinationDescriptionTextField.clear();
+        destinationImagesListView.getItems().clear();
+    }
+
+    private void addDestination() {
+        // Get values from form fields.
+        String name = destinationNameTextField.getText();
+        String description = destinationDescriptionTextField.getText();
+        List<String> images = destinationImagesListView.getItems();
+
+        // Create a new destination entity and save it to the database.
+        DestinationEntity newDestination = new DestinationEntity(name, description, images);
+        destinationRepository.save(newDestination);
+
+        // Clear form fields and close the stage.
+        clearFormFields();
+        destinationFormStage.close();
+    }
+
+    private void updateDestination() {
+        if (destinationToEdit != null) {
+            // Get values from form fields.
+            String name = destinationNameTextField.getText();
+            String description = destinationDescriptionTextField.getText();
+            List<String> images = destinationImagesListView.getItems();
+
+            // Update the destination entity with new values and save it to the database.
+            destinationToEdit.setNom(name);
+            destinationToEdit.setDescription(description);
+            destinationToEdit.setImages(images);
+
+            destinationRepository.save(destinationToEdit);
+
+            // Clear form fields and close the stage.
+            clearFormFields();
+            destinationFormStage.close();
+            destinationToEdit = null; // Reset the destination to edit.
+        }
+    }
+
     private void configureActionColumn() {
-        // Create and configure an action column with callbacks for detail, edit, and delete actions.
+        // Create and configure an action column with callbacks.
         TableColumn<DestinationEntity, Void> actionColumn = ActionColumnUtil.create("Action", new ActionColumnUtil.ActionCallback<DestinationEntity>() {
             @Override
             public void onDetail(DestinationEntity item) {
+                // Implement detail action.
             }
 
             @Override
             public void onEdit(DestinationEntity item) {
+                initForm("Modifier", item);
             }
 
             @Override
             public void onDelete(DestinationEntity item) {
+                deleteDestination(item);
             }
         });
 
@@ -136,7 +218,12 @@ public class DestinationController implements Initializable {
         }
     }
 
-    public void loadAllDestination() {
+    private void deleteDestination(DestinationEntity destinationEntity) {
+        destinationRepository.delete(destinationEntity);
+        loadAllDestinations();
+    }
+
+    private void loadAllDestinations() {
         List<DestinationEntity> destinations = destinationRepository.findAll();
         destinationList.getItems().setAll(destinations);
     }

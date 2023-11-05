@@ -10,7 +10,7 @@
 
 <Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="449.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.gestionagencevoyage.controller.DestinationController">
    <children>
-      <Label layoutX="222.0" layoutY="23.0" text="Ajouter une destination">
+      <Label fx:id="formLabel" layoutX="222.0" layoutY="23.0" text="Ajouter une destination">
          <font>
             <Font size="24.0" />
          </font>
@@ -21,6 +21,6 @@
       <TextArea fx:id="destinationDescriptionTextField" layoutX="144.0" layoutY="122.0" prefHeight="108.0" prefWidth="448.0" />
       <Button layoutX="14.0" layoutY="243.0" mnemonicParsing="false" onAction="#uploadImages" text="Ajouter images" />
       <ListView fx:id="destinationImagesListView" layoutX="144.0" layoutY="241.0" prefHeight="108.0" prefWidth="448.0" />
-      <Button fx:id="destinationFormButton" layoutX="321.0" layoutY="380.0" mnemonicParsing="false" onAction="#addDestination" text="Ajouter" />
+      <Button fx:id="destinationFormButton" layoutX="321.0" layoutY="380.0" mnemonicParsing="false" onAction="#handleDestinationFormButton" text="Ajouter" />
    </children>
 </Pane>
