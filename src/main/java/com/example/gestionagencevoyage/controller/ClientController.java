@@ -157,6 +157,14 @@ public class ClientController implements Initializable {
         String telephoneValue = clientPhoneNumberTextField.getText();
         String emailValue = clientEmailTextField.getText();
 
+        // Check if required fields are empty
+        String missingFields = checkRequiredFields(nomValue, prenomValue, adresseValue, telephoneValue, emailValue);
+
+        if (!missingFields.isEmpty()) {
+            showEmptyFieldsAlert(missingFields);
+            return;
+        }
+
         // Create a new client entity and save it to the database.
         ClientEntity newClient = new ClientEntity(nomValue, prenomValue, adresseValue, telephoneValue, emailValue);
         clientRepository.save(newClient);
@@ -177,6 +185,14 @@ public class ClientController implements Initializable {
             String adresseValue = clientAddressTextField.getText();
             String telephoneValue = clientPhoneNumberTextField.getText();
             String emailValue = clientEmailTextField.getText();
+
+            // Check if required fields are empty
+            String missingFields = checkRequiredFields(nomValue, prenomValue, adresseValue, telephoneValue, emailValue);
+
+            if (!missingFields.isEmpty()) {
+                showEmptyFieldsAlert(missingFields);
+                return;
+            }
 
             // Update the client entity with new values and save it to the database.
             clientToEdit.setNom(nomValue);
@@ -280,5 +296,41 @@ public class ClientController implements Initializable {
         // Retrieve all clients from the repository and populate the client list.
         List<ClientEntity> clients = clientRepository.findAll();
         clientList.getItems().setAll(clients);
+    }
+
+    /**
+     * Checks if required fields are empty.
+     */
+    private String checkRequiredFields(String nom, String prenom, String adresse, String telephone, String email) {
+        String missingFields = "";
+
+        if (nom.isEmpty()) {
+            missingFields += "- Nom\n";
+        }
+        if (prenom.isEmpty()) {
+            missingFields += "- Prenom\n";
+        }
+        if (adresse.isEmpty()) {
+            missingFields += "- Adresse\n";
+        }
+        if (telephone.isEmpty()) {
+            missingFields += "- Telephone\n";
+        }
+        if (email.isEmpty()) {
+            missingFields += "- Email\n";
+        }
+
+        return missingFields;
+    }
+
+    /**
+     * Shows an alert when required fields are empty.
+     */
+    private void showEmptyFieldsAlert(String missingFields) {
+        Alert alert = new Alert(Alert.AlertType.WARNING);
+        alert.setTitle("Champs requis");
+        alert.setHeaderText("Veuillez remplir tous les champs requis:");
+        alert.setContentText(missingFields);
+        alert.showAndWait();
     }
 }
