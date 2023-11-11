@@ -299,7 +299,7 @@ public class ClientController implements Initializable {
     }
 
     /**
-     * Checks if required fields are empty.
+     * Checks if required fields are empty and if they have the correct format.
      */
     private String checkRequiredFields(String nom, String prenom, String adresse, String telephone, String email) {
         String missingFields = "";
@@ -314,13 +314,38 @@ public class ClientController implements Initializable {
             missingFields += "- Adresse\n";
         }
         if (telephone.isEmpty()) {
-            missingFields += "- Telephone\n";
+            missingFields += "- Telephone (champ requis)\n";
+        } else if (!isValidPhoneNumber(telephone)) {
+            missingFields += "- Telephone (format invalide)\n";
         }
         if (email.isEmpty()) {
-            missingFields += "- Email\n";
+            missingFields += "- Email (champ requis)\n";
+        } else if (!isValidEmail(email)) {
+            missingFields += "- Email (format invalide)\n";
         }
 
         return missingFields;
+    }
+
+    /**
+     * Checks if the phone number has a valid format.
+     */
+    private boolean isValidPhoneNumber(String phoneNumber) {
+        // Implement your validation logic here.
+        // For simplicity, let's assume a valid phone number is numeric and has a certain length.
+        return phoneNumber.matches("\\d{10}");
+    }
+
+    /**
+     * Checks if the email has a valid format using regex.
+     */
+    private boolean isValidEmail(String email) {
+        // Define a regular expression for a basic email format check.
+        // This is a simplified example and may not cover all valid email formats.
+        String emailRegex = "^[a-zA-Z0-9_+&*-]+(?:\\.[a-zA-Z0-9_+&*-]+)*@(?:[a-zA-Z0-9-]+\\.)+[a-zA-Z]{2,7}$";
+
+        // Use Pattern and Matcher classes to perform the regex check.
+        return email.matches(emailRegex);
     }
 
     /**
