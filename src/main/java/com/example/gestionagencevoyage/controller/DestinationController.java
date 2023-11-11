@@ -162,7 +162,7 @@ public class DestinationController implements Initializable {
                 addDestination();
             }
         } else {
-            showAlert("Les champs suivants sont obligatoires et manquants:\n" + missingFields);
+            showAlert(missingFields);
         }
     }
 
@@ -480,33 +480,71 @@ public class DestinationController implements Initializable {
      */
     private String getMissingFields() {
         StringBuilder missingFields = new StringBuilder();
+
         if (destinationNameTextField.getText().isEmpty()) {
             missingFields.append("  - Nom de la destination\n");
         }
+
         if (destinationDescriptionTextField.getText().isEmpty()) {
             missingFields.append("  - Description de la destination\n");
         }
+
         if (destinationTypeChoiseBox.getValue() == null) {
             missingFields.append("  - Type de voyage\n");
         }
+
         if (destinationPaysChoiseBox.getValue() == null) {
             missingFields.append("  - Pays de destination\n");
         }
+
         if (destinationDateDebutDatePiker.getValue() == null) {
             missingFields.append("  - Date de début\n");
         }
+
         if (destinationDateFinDatePiker.getValue() == null) {
             missingFields.append("  - Date de fin\n");
         }
+
+        if (destinationDateDebutDatePiker.getValue() != null && destinationDateFinDatePiker.getValue() != null) {
+            LocalDate debutDate = destinationDateDebutDatePiker.getValue();
+            LocalDate finDate = destinationDateFinDatePiker.getValue();
+
+            if (finDate.isBefore(debutDate)) {
+                missingFields.append("  - La date de fin doit être postérieure à la date de début\n");
+            }
+        }
+
         if (destinationCapaciteTextField.getText().isEmpty()) {
             missingFields.append("  - Capacité\n");
+        } else {
+            try {
+                int capacite = Integer.parseInt(destinationCapaciteTextField.getText());
+                if (capacite <= 0) {
+                    missingFields.append("  - Capacité doit être supérieure à zéro\n");
+                }
+            } catch (NumberFormatException e) {
+                missingFields.append("  - Capacité doit être un nombre entier\n");
+            }
         }
+
         if (destinationPrixParPersonneTextField.getText().isEmpty()) {
             missingFields.append("  - Prix par personne\n");
+        } else {
+            try {
+                double prix = Double.parseDouble(destinationPrixParPersonneTextField.getText());
+                if (prix <= 0) {
+                    missingFields.append("  - Prix doit être supérieur à zéro\n");
+                }
+            } catch (NumberFormatException e) {
+                missingFields.append("  - Prix doit être un nombre\n");
+            }
         }
+
         if (destinationImagesListView.getItems().isEmpty()) {
             missingFields.append("  - Images de la destination\n");
         }
+
         return missingFields.toString().trim();
     }
+
 }
