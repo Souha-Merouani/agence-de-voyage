@@ -31,6 +31,9 @@ import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.ResourceBundle;
 
+/**
+ * Controller class for managing destination-related actions in the application.
+ */
 @Component
 public class DestinationController implements Initializable {
 
@@ -94,6 +97,12 @@ public class DestinationController implements Initializable {
     private boolean isConfigureActionColumn = false;
     private DestinationEntity destinationToEdit = null; // Track the destination to be edited.
 
+    /**
+     * Initializes the controller after its root element has been completely processed.
+     *
+     * @param location  The location used to resolve relative paths for the root object, or null if the location is not known.
+     * @param resources The resources used to localize the root object, or null if the root object was not localized.
+     */
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         if (!isConfigureActionColumn) {
@@ -103,18 +112,28 @@ public class DestinationController implements Initializable {
         loadAllDestinations();
     }
 
+    /**
+     * Opens the destination form for adding a new destination.
+     *
+     * @param actionEvent The event triggered by the user action.
+     */
     @FXML
-    public void openDestinationForm(ActionEvent actionEvent) throws IOException {
-        destinationToEdit = null; // Reset the destination to edit.
+    public void openDestinationForm(ActionEvent actionEvent) {
+        destinationToEdit = null;
         initForm("Ajouter", null);
     }
 
+    /**
+     * Uploads images for the destination from the user's file system.
+     *
+     * @param actionEvent The event triggered by the user action.
+     */
     @FXML
     public void uploadImages(ActionEvent actionEvent) {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Select Images");
         fileChooser.getExtensionFilters().add(
-                new FileChooser.ExtensionFilter("Image Files", "*.png", "*.jpg", "*.jpeg", "*.gif", "*.bmp"));
+                new FileChooser.ExtensionFilter("Image Files", "*.png", "*.jpg", "*.jpeg", "*.gif"));
 
         List<File> selectedFiles = fileChooser.showOpenMultipleDialog(destinationImagesListView.getScene().getWindow());
 
@@ -128,6 +147,11 @@ public class DestinationController implements Initializable {
         }
     }
 
+    /**
+     * Handles the action performed when the destination form button is clicked.
+     *
+     * @param actionEvent The event triggered by the user action.
+     */
     @FXML
     public void handleDestinationFormButton(ActionEvent actionEvent) {
         String missingFields = getMissingFields();
@@ -142,6 +166,12 @@ public class DestinationController implements Initializable {
         }
     }
 
+    /**
+     * Initializes and displays the destination form.
+     *
+     * @param title       The title of the form.
+     * @param destination The destination entity to be edited (null if adding a new destination).
+     */
     private void initForm(String title, DestinationEntity destination) {
         try {
             // Load the destination form FXML file.
@@ -184,6 +214,11 @@ public class DestinationController implements Initializable {
         }
     }
 
+    /**
+     * Fills the destination form fields with data from an existing destination.
+     *
+     * @param destination The destination entity to be edited.
+     */
     private void fillDestinationFormFields(DestinationEntity destination) {
         destinationNameTextField.setText(destination.getNom());
         destinationDescriptionTextField.setText(destination.getDescription());
@@ -199,6 +234,9 @@ public class DestinationController implements Initializable {
         destinationImagesListView.setCellFactory(param -> new ImageListCell());
     }
 
+    /**
+     * Clears all form fields in the destination form.
+     */
     private void clearFormFields() {
         destinationNameTextField.clear();
         destinationDescriptionTextField.clear();
@@ -211,6 +249,9 @@ public class DestinationController implements Initializable {
         destinationImagesListView.getItems().clear();
     }
 
+    /**
+     * Adds a new destination to the database based on the form input.
+     */
     private void addDestination() {
         // Get values from form fields.
         String name = destinationNameTextField.getText();
@@ -234,6 +275,9 @@ public class DestinationController implements Initializable {
         destinationFormStage.close();
     }
 
+    /**
+     * Updates an existing destination in the database based on the form input.
+     */
     private void updateDestination() {
         if (destinationToEdit != null) {
             // Get values from form fields.
@@ -268,6 +312,9 @@ public class DestinationController implements Initializable {
         }
     }
 
+    /**
+     * Configures the action column in the destination list view.
+     */
     private void configureActionColumn() {
         // Create and configure an action column with callbacks.
         TableColumn<DestinationEntity, Void> actionColumn = ActionColumnUtil.create("Action", new ActionColumnUtil.ActionCallback<DestinationEntity>() {
@@ -290,6 +337,9 @@ public class DestinationController implements Initializable {
         destinationList.getColumns().add(actionColumn);
     }
 
+    /**
+     * Custom list cell for displaying images in the destination form.
+     */
     private class ImageListCell extends ListCell<String> {
         private final Button removeButton = new Button("X");
 
@@ -313,16 +363,29 @@ public class DestinationController implements Initializable {
         }
     }
 
+    /**
+     * Deletes a destination from the database.
+     *
+     * @param destinationEntity The destination entity to be deleted.
+     */
     private void deleteDestination(DestinationEntity destinationEntity) {
         destinationRepository.delete(destinationEntity);
         loadAllDestinations();
     }
 
+    /**
+     * Loads all destinations from the database and updates the destination list view.
+     */
     private void loadAllDestinations() {
         List<DestinationEntity> destinations = destinationRepository.findAll();
         destinationList.getItems().setAll(destinations);
     }
 
+    /**
+     * Displays detailed information about a destination in a separate stage.
+     *
+     * @param destinationEntity The destination entity to view details for.
+     */
     private void viewDestinationDetails(DestinationEntity destinationEntity) {
         try {
             // Load the destination image carousel FXML file.
@@ -357,23 +420,39 @@ public class DestinationController implements Initializable {
         }
     }
 
+    /**
+     * Initializes the image carousel with an array of image file paths.
+     *
+     * @param images The array of image file paths.
+     */
     public void initialize(String[] images) {
         this.images = images;
         showImage(currentImageIndex);
     }
 
+    /**
+     * Shows the next image in the image carousel.
+     */
     @FXML
     public void showNextImage() {
         currentImageIndex = (currentImageIndex + 1) % images.length;
         showImage(currentImageIndex);
     }
 
+    /**
+     * Shows the previous image in the image carousel.
+     */
     @FXML
     public void showPreviousImage() {
         currentImageIndex = (currentImageIndex - 1 + images.length) % images.length;
         showImage(currentImageIndex);
     }
 
+    /**
+     * Displays an image at the specified index in the image carousel.
+     *
+     * @param index The index of the image to display.
+     */
     private void showImage(int index) {
         if (images != null && images.length > 0) {
             Image image = new Image("file:" + images[index]); // Load image from file
@@ -381,6 +460,11 @@ public class DestinationController implements Initializable {
         }
     }
 
+    /**
+     * Displays a warning alert for missing required fields in the destination form.
+     *
+     * @param missingFields A string containing the names of missing fields.
+     */
     private void showAlert(String missingFields) {
         Alert alert = new Alert(Alert.AlertType.WARNING);
         alert.setTitle("Champs obligatoires manquants");
@@ -389,6 +473,11 @@ public class DestinationController implements Initializable {
         alert.showAndWait();
     }
 
+    /**
+     * Generates a string listing the names of missing required fields in the destination form.
+     *
+     * @return A string with the names of missing fields.
+     */
     private String getMissingFields() {
         StringBuilder missingFields = new StringBuilder();
         if (destinationNameTextField.getText().isEmpty()) {
