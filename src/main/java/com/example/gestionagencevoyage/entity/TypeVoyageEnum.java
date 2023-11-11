@@ -5,6 +5,5 @@ public enum TypeVoyageEnum {
     PLAGE,
     CULTURE,
     AFFAIRES,
-    LUNE_DE_MIEL,
     AUTRE;
 }
