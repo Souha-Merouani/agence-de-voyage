@@ -1,6 +1,7 @@
 package com.example.gestionagencevoyage.entity;
 
 import javax.persistence.*;
+import java.util.List;
 
 @Entity
 @Table(name = "client")
@@ -13,6 +14,8 @@ public class ClientEntity {
     private String adresse;
     private String numeroTelephone;
     private String email;
+    @OneToMany
+    private List<VoyageEntity> voyageList;
 
     public ClientEntity() {
     }
@@ -73,6 +76,14 @@ public class ClientEntity {
         this.email = email;
     }
 
+    public List<VoyageEntity> getVoyageList() {
+        return voyageList;
+    }
+
+    public void setVoyageList(List<VoyageEntity> voyageList) {
+        this.voyageList = voyageList;
+    }
+
     @Override
     public String toString() {
         return "ClientEntity{" +
@@ -82,6 +93,7 @@ public class ClientEntity {
                 ", adresse='" + adresse + '\'' +
                 ", numeroTelephone='" + numeroTelephone + '\'' +
                 ", email='" + email + '\'' +
+                ", voyageList=" + voyageList +
                 '}';
     }
 }

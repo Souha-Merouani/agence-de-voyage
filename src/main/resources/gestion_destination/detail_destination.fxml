@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.text.Font?>
+
+<ScrollPane prefHeight="500.0" prefWidth="780.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.gestionagencevoyage.controller.DestinationController">
+    <content>
+        <AnchorPane prefHeight="847.0" prefWidth="786.0">
+            <GridPane prefHeight="340.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1">
+                <padding>
+                    <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                </padding>
+                <children>
+                    <ImageView fx:id="imageCarousel" fitHeight="300" fitWidth="746.0" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                    <HBox alignment="BOTTOM_CENTER" prefHeight="169.0" prefWidth="746.0" spacing="10.0">
+                        <Button onAction="#showPreviousImage" prefHeight="20.0" prefWidth="70.0" text="Previous" />
+                        <Button onAction="#showNextImage" prefHeight="20.0" prefWidth="70.0" text="Next" />
+                    </HBox>
+                </children>
+                <columnConstraints>
+                    <ColumnConstraints />
+                </columnConstraints>
+                <rowConstraints>
+                    <RowConstraints />
+                </rowConstraints>
+            </GridPane>
+            <Label fx:id="detailNomDestination" layoutX="79.0" layoutY="357.0" text="Label">
+                <font>
+                    <Font size="24.0" />
+                </font>
+            </Label>
+            <Label layoutX="89.0" layoutY="412.0" text="Description" />
+            <Label layoutX="123.0" layoutY="462.0" text="Type" />
+            <Label fx:id="detailDescriptionDestination" layoutX="176.0" layoutY="412.0" prefHeight="17.0" prefWidth="300.0" />
+            <Label layoutX="126.0" layoutY="510.0" text="Pays" />
+            <Label layoutX="89.0" layoutY="558.0" text="Date début" />
+            <Label layoutX="108.0" layoutY="603.0" text="Date fin" />
+            <Label layoutX="104.0" layoutY="649.0" text="Capacité" />
+            <Label layoutX="58.0" layoutY="738.0" text="Prix par personne" />
+            <Label layoutX="53.0" layoutY="695.0" text="Places disponibles" />
+            <Label fx:id="detailTypeDestination" layoutX="176.0" layoutY="462.0" prefHeight="17.0" prefWidth="300.0" />
+            <Label fx:id="detailPaysDestination" layoutX="176.0" layoutY="510.0" prefHeight="17.0" prefWidth="300.0" />
+            <Label fx:id="detailDateDebutDestination" layoutX="176.0" layoutY="558.0" prefHeight="17.0" prefWidth="300.0" />
+            <Label fx:id="detailDateFinDestination" layoutX="176.0" layoutY="603.0" prefHeight="17.0" prefWidth="300.0" />
+            <Label fx:id="detailCapaciteDestination" layoutX="176.0" layoutY="649.0" prefHeight="17.0" prefWidth="300.0" />
+            <Label fx:id="detailPlaceDispoDestination" layoutX="176.0" layoutY="695.0" prefHeight="17.0" prefWidth="300.0" />
+            <Label fx:id="detailPrixDestination" layoutX="176.0" layoutY="738.0" prefHeight="17.0" prefWidth="300.0" />
+            <Button fx:id="detailBtnFermer" layoutX="367.0" layoutY="795.0" mnemonicParsing="false" text="Fermer" />
+        </AnchorPane>
+    </content>
+</ScrollPane>

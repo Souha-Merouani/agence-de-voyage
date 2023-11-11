@@ -26,7 +26,7 @@ public class ClientController implements Initializable {
     private ClientRepository clientRepository;
 
     private ClientEntity clientToEdit;
-    private Stage addClientStage;
+    private Stage clientFormStage;
     private boolean isConfigureActionColumn = false;
 
     @FXML
@@ -102,12 +102,12 @@ public class ClientController implements Initializable {
             Parent root = GestionVoyageUtils.loadFxml("/gestion_client/formulaire_client.fxml");
 
             // Create a new stage for the client form.
-            addClientStage = new Stage();
-            addClientStage.initModality(Modality.WINDOW_MODAL);
-            addClientStage.initOwner(clientList.getScene().getWindow());
+            clientFormStage = new Stage();
+            clientFormStage.initModality(Modality.WINDOW_MODAL);
+            clientFormStage.initOwner(clientList.getScene().getWindow());
 
             // Set the stage title and form label.
-            addClientStage.setTitle(title + " un Client");
+            clientFormStage.setTitle(title + " un Client");
             formLabel.setText(title + " un Client");
             clientFormButton.setText(title);
 
@@ -125,8 +125,8 @@ public class ClientController implements Initializable {
             });
 
             // Set the scene and show the stage.
-            addClientStage.setScene(new Scene(root));
-            addClientStage.showAndWait();
+            clientFormStage.setScene(new Scene(root));
+            clientFormStage.showAndWait();
             loadAllClients();
         } catch (IOException e) {
             e.printStackTrace();
@@ -157,13 +157,21 @@ public class ClientController implements Initializable {
         String telephoneValue = clientPhoneNumberTextField.getText();
         String emailValue = clientEmailTextField.getText();
 
+        // Check if required fields are empty
+        String missingFields = checkRequiredFields(nomValue, prenomValue, adresseValue, telephoneValue, emailValue);
+
+        if (!missingFields.isEmpty()) {
+            showEmptyFieldsAlert(missingFields);
+            return;
+        }
+
         // Create a new client entity and save it to the database.
         ClientEntity newClient = new ClientEntity(nomValue, prenomValue, adresseValue, telephoneValue, emailValue);
         clientRepository.save(newClient);
 
         // Clear form fields and close the stage.
         clearFormFields();
-        addClientStage.close();
+        clientFormStage.close();
     }
 
     /**
@@ -178,6 +186,14 @@ public class ClientController implements Initializable {
             String telephoneValue = clientPhoneNumberTextField.getText();
             String emailValue = clientEmailTextField.getText();
 
+            // Check if required fields are empty
+            String missingFields = checkRequiredFields(nomValue, prenomValue, adresseValue, telephoneValue, emailValue);
+
+            if (!missingFields.isEmpty()) {
+                showEmptyFieldsAlert(missingFields);
+                return;
+            }
+
             // Update the client entity with new values and save it to the database.
             clientToEdit.setNom(nomValue);
             clientToEdit.setPrenom(prenomValue);
@@ -190,7 +206,7 @@ public class ClientController implements Initializable {
 
             // Clear form fields and close the stage.
             clearFormFields();
-            addClientStage.close();
+            clientFormStage.close();
         }
     }
 
@@ -280,5 +296,66 @@ public class ClientController implements Initializable {
         // Retrieve all clients from the repository and populate the client list.
         List<ClientEntity> clients = clientRepository.findAll();
         clientList.getItems().setAll(clients);
+    }
+
+    /**
+     * Checks if required fields are empty and if they have the correct format.
+     */
+    private String checkRequiredFields(String nom, String prenom, String adresse, String telephone, String email) {
+        String missingFields = "";
+
+        if (nom.isEmpty()) {
+            missingFields += "- Nom\n";
+        }
+        if (prenom.isEmpty()) {
+            missingFields += "- Prenom\n";
+        }
+        if (adresse.isEmpty()) {
+            missingFields += "- Adresse\n";
+        }
+        if (telephone.isEmpty()) {
+            missingFields += "- Telephone (champ requis)\n";
+        } else if (!isValidPhoneNumber(telephone)) {
+            missingFields += "- Telephone (format invalide)\n";
+        }
+        if (email.isEmpty()) {
+            missingFields += "- Email (champ requis)\n";
+        } else if (!isValidEmail(email)) {
+            missingFields += "- Email (format invalide)\n";
+        }
+
+        return missingFields;
+    }
+
+    /**
+     * Checks if the phone number has a valid format.
+     */
+    private boolean isValidPhoneNumber(String phoneNumber) {
+        // Implement your validation logic here.
+        // For simplicity, let's assume a valid phone number is numeric and has a certain length.
+        return phoneNumber.matches("\\d{10}");
+    }
+
+    /**
+     * Checks if the email has a valid format using regex.
+     */
+    private boolean isValidEmail(String email) {
+        // Define a regular expression for a basic email format check.
+        // This is a simplified example and may not cover all valid email formats.
+        String emailRegex = "^[a-zA-Z0-9_+&*-]+(?:\\.[a-zA-Z0-9_+&*-]+)*@(?:[a-zA-Z0-9-]+\\.)+[a-zA-Z]{2,7}$";
+
+        // Use Pattern and Matcher classes to perform the regex check.
+        return email.matches(emailRegex);
+    }
+
+    /**
+     * Shows an alert when required fields are empty.
+     */
+    private void showEmptyFieldsAlert(String missingFields) {
+        Alert alert = new Alert(Alert.AlertType.WARNING);
+        alert.setTitle("Champs requis");
+        alert.setHeaderText("Veuillez remplir tous les champs requis:");
+        alert.setContentText(missingFields);
+        alert.showAndWait();
     }
 }

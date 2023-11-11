@@ -1,0 +1,80 @@
+@startuml
+
+!theme mars
+
+skin rose
+
+title Diagramme de classe [Gestion Agence de Voyage]
+
+class Client {
+  + id: Long
+  + nom: String
+  + prenom: String
+  + adresse: String
+  + numeroTelephone: String
+  + email: String
+  - voyageList: List<Voyage>
+}
+
+class Destination {
+  + id: Long
+  + nom: String
+  + description: String
+  + pays: PaysEnum
+  + region: RegionEnum
+  + typeVoyage: TypeVoyageEnum
+  + dateDebut: LocalDate
+  + dateFin: LocalDate
+  + capacite: int
+  + placesDisponibles: int
+  + prixParPersonne: double
+  - images: List<String>
+  - voyageList: List<Voyage>
+}
+
+class Voyage {
+  + id: Long
+  - client: Client
+  - destination: Destination
+  + dateDepart: LocalDate
+  + dateRetour: LocalDate
+  + nombrePersonnes: int
+  + totalAPayer: double
+}
+
+ENUM PaysEnum {
+  FRANCE, ALLEMAGNE, ESPAGNE,
+  ITALIE, GRECE, ETATS_UNIS,
+  CANADA, MEXIQUE, COSTA_RICA,
+  JAMAIQUE, BRESIL, ARGENTINE,
+  PEROU, CHILI, COLOMBIE,
+  CHINE, JAPON, INDE,
+  THAILANDE, COREE_DU_SUD, ALGERIE,
+  KENYA, AFRIQUE_DU_SUD, NIGERIA,
+  EGYPTE, AUSTRALIE, NOUVELLE_ZELANDE,
+  FIJI, PAPUA_NOUVELLE_GUINEE, VANUATU,
+  ARABIE_SAOUDITE, EMIRATS_ARABES_UNIS, TURQUIE,
+  IRAN, JAMAIQUE_CARAIBES, BAHAMAS,
+  REPUBLIQUE_DOMINICAINE, CUBA, TRINITE_ET_TOBAGO,
+  COSTA_RICA_CENTRAL, NICARAGUA, GUATEMALA,
+  BELIZE, HONDURAS, ANTARCTIQUE;
+}
+
+ENUM RegionEnum {
+  EUROPE, AMERIQUE_DU_NORD, AMERIQUE_DU_SUD,
+  ASIE, AFRIQUE, OCEANIE,
+  MOYEN_ORIENT, CARAIBES, AMERIQUE_CENTRALE,
+  ANTARCTIQUE;
+}
+
+ENUM TypeVoyageEnum {
+  AVENTURE, PLAGE, CULTURE, AFFAIRES, AUTRE;
+}
+
+Client "1" -- "0..*" Voyage : posséde
+Destination "1" -- "0..*" Voyage : posséde
+Destination "0..*" -- "1" PaysEnum : posséde
+Destination "0..*" -- "1" RegionEnum : posséde
+Destination "0..*" -- "1" TypeVoyageEnum : posséde
+
+@enduml
