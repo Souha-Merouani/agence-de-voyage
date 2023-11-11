@@ -27,6 +27,8 @@ public class DestinationEntity {
     private double prixParPersonne;
     @ElementCollection
     private List<String> images;
+    @OneToMany
+    private List<VoyageEntity> voyageList;
 
     public DestinationEntity() {
     }
@@ -141,6 +143,14 @@ public class DestinationEntity {
         this.prixParPersonne = prixParPersonne;
     }
 
+    public List<VoyageEntity> getVoyageList() {
+        return voyageList;
+    }
+
+    public void setVoyageList(List<VoyageEntity> voyageList) {
+        this.voyageList = voyageList;
+    }
+
     @Override
     public String toString() {
         return "DestinationEntity{" +
@@ -156,6 +166,7 @@ public class DestinationEntity {
                 ", placesDisponibles=" + placesDisponibles +
                 ", prixParPersonne=" + prixParPersonne +
                 ", images=" + images +
+                ", voyageList=" + voyageList +
                 '}';
     }
 }
