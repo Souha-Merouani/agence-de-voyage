@@ -12,6 +12,11 @@
             <children>
                 <TabPane prefHeight="359.0" prefWidth="1000.0" tabClosingPolicy="UNAVAILABLE">
                     <tabs>
+                  <Tab text="Accueil">
+                    <content>
+                        <fx:include source="gestion_accueil/gestion_accueil.fxml" />
+                    </content>
+                  </Tab>
                         <Tab id="pane_gestion_client" text="Gestion Client">
                             <content>
                                 <fx:include source="gestion_client/gestion_client.fxml" />
