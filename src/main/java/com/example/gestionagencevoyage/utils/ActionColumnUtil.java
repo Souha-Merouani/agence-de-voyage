@@ -10,7 +10,7 @@ public class ActionColumnUtil<T> {
     public static <T> TableColumn<T, Void> create(String columnName, ActionCallback<T> callback) {
         TableColumn<T, Void> actionColumn = new TableColumn<>(columnName);
         actionColumn.setSortable(false);
-
+        actionColumn.setPrefWidth(200);
         actionColumn.setCellFactory(param -> new TableCell<T, Void>() {
             final Button detailButton = new Button("Détail");
             final Button editButton = new Button("Modifier");

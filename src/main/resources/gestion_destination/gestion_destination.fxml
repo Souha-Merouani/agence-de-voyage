@@ -25,6 +25,16 @@
                     <PropertyValueFactory property="description" />
                 </cellValueFactory>
             </TableColumn>
+            <TableColumn prefWidth="97.0" text="Type">
+                <cellValueFactory>
+                    <PropertyValueFactory property="typeVoyage" />
+                </cellValueFactory>
+            </TableColumn>
+            <TableColumn prefWidth="118.0" text="Pays">
+                <cellValueFactory>
+                    <PropertyValueFactory property="pays" />
+                </cellValueFactory>
+            </TableColumn>
         </columns>
     </TableView>
 </AnchorPane>
