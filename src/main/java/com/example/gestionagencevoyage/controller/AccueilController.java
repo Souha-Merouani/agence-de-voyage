@@ -26,6 +26,7 @@ import java.net.URL;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.ResourceBundle;
+import java.util.stream.Collectors;
 
 @Component
 public class AccueilController implements Initializable {
@@ -51,36 +52,39 @@ public class AccueilController implements Initializable {
     @FXML
     public TextField destinationPrixParPersonneTextField;
 
+    private ObservableList<PaysEnum> paysList;
+    private ObservableList<TypeVoyageEnum> typeVoyageList;
+    private ObservableList<RegionEnum> regionList;
+
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         // Fetch the list of destinations
         List<DestinationEntity> destinations = destinationRepository.findAll();
 
+        // Initialize observable lists
+        paysList = FXCollections.observableArrayList(PaysEnum.values());
+        typeVoyageList = FXCollections.observableArrayList(TypeVoyageEnum.values());
+        regionList = FXCollections.observableArrayList(RegionEnum.values());
+
+        // Set the items for the ChoiceBox
+        destinationPaysChoiseBox.setItems(paysList);
+        destinationTypeChoiseBox.setItems(typeVoyageList);
+        destinationRegionChoiseBox.setItems(regionList);
+
+        // Generate and add destination cards to the VBox
         getCard(destinations);
     }
 
     private void getCard(List<DestinationEntity> destinations) {
-        // Get the values of the PaysEnum and convert them to an observable list
-        ObservableList<PaysEnum> paysList = FXCollections.observableArrayList(PaysEnum.values());
-        // Set the items for the ChoiceBox
-        destinationPaysChoiseBox.setItems(paysList);
-        // Get the values of the PaysEnum and convert them to an observable list
-        ObservableList<TypeVoyageEnum> typeVoyageList = FXCollections.observableArrayList(TypeVoyageEnum.values());
-        // Set the items for the ChoiceBox
-        destinationTypeChoiseBox.setItems(typeVoyageList);
-
-        ObservableList<RegionEnum> regionList = FXCollections.observableArrayList(RegionEnum.values());
-        destinationRegionChoiseBox.setItems(regionList);
-
-        // Dynamically generate and add destination cards to the VBox
         destinationCardsContainer.setSpacing(10);
 
-        for (DestinationEntity destination : destinations) {
+        destinations.forEach(destination -> {
             HBox destinationCard = createDestinationCard(destination);
             destinationCard.setFocusTraversable(true);
             destinationCardsContainer.getChildren().add(destinationCard);
-        }
-        destinationCardsContainer.setPrefHeight(destinationCardsContainer.getPrefHeight() + 300);
+        });
+
+
     }
 
     private HBox createDestinationCard(DestinationEntity destination) {
@@ -161,18 +165,31 @@ public class AccueilController implements Initializable {
     public void filtrerDestination(ActionEvent actionEvent) {
         List<DestinationEntity> filteredDestinations = findDestinationsByCriteria();
 
-        // Clear the existing destination cards
-        destinationCardsContainer.getChildren().clear();
-
-        // Create and add new destination cards for the filtered destinations
-        for (DestinationEntity destination : filteredDestinations) {
-            HBox destinationCard = createDestinationCard(destination);
-            destinationCard.setFocusTraversable(true);
-            destinationCardsContainer.getChildren().add(destinationCard);
-        }
+        // Clear the existing destination cards and add new ones
+        destinationCardsContainer.getChildren().setAll(filteredDestinations.stream()
+                .map(this::createDestinationCard)
+                .peek(destinationCard -> destinationCard.setFocusTraversable(true))
+                .collect(Collectors.toList()));
 
         // Adjust the container height if needed
-        destinationCardsContainer.setPrefHeight(destinationCardsContainer.getPrefHeight() + 300);
+
+    }
+
+    @FXML
+    public void reloadAllDestinations(ActionEvent actionEvent) {
+        List<DestinationEntity> allDestinations = destinationRepository.findAll();
+
+        // Clear the existing destination cards and add new ones
+        destinationCardsContainer.getChildren().setAll(allDestinations.stream()
+                .map(this::createDestinationCard)
+                .peek(destinationCard -> destinationCard.setFocusTraversable(true))
+                .collect(Collectors.toList()));
+
+        // Adjust the container height if needed
+
+
+        // Clear the filter fields
+        clearFilterFields();
     }
 
     @FXML
@@ -184,25 +201,5 @@ public class AccueilController implements Initializable {
         destinationDateFinDatePicker.setValue(null);
     }
 
-    @FXML
-    public void reloadAllDestinations(ActionEvent actionEvent) {
-        List<DestinationEntity> allDestinations = destinationRepository.findAll();
-
-        // Clear the existing destination cards
-        destinationCardsContainer.getChildren().clear();
-
-        // Create and add new destination cards for all destinations
-        for (DestinationEntity destination : allDestinations) {
-            HBox destinationCard = createDestinationCard(destination);
-            destinationCard.setFocusTraversable(true);
-            destinationCardsContainer.getChildren().add(destinationCard);
-        }
-
-        // Adjust the container height if needed
-        destinationCardsContainer.setPrefHeight(destinationCardsContainer.getPrefHeight() + 300);
-
-        // Clear the filter fields
-        clearFilterFields();
-    }
 
 }
