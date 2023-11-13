@@ -1,11 +1,17 @@
 package com.example.gestionagencevoyage.controller;
 
 import com.example.gestionagencevoyage.entity.DestinationEntity;
+import com.example.gestionagencevoyage.entity.PaysEnum;
+import com.example.gestionagencevoyage.entity.RegionEnum;
+import com.example.gestionagencevoyage.entity.TypeVoyageEnum;
 import com.example.gestionagencevoyage.repository.DestinationRepository;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.geometry.Insets;
 import javafx.scene.control.Button;
+import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -24,13 +30,33 @@ public class AccueilController implements Initializable {
 
     @Autowired
     private DestinationRepository destinationRepository;
+    @Autowired
+    private DestinationController destinationController;
     @FXML
     private VBox destinationCardsContainer;
+    @FXML
+    public ChoiceBox<TypeVoyageEnum> destinationTypeChoiseBox;
+    @FXML
+    public ChoiceBox<PaysEnum> destinationPaysChoiseBox;
+    @FXML
+    public ChoiceBox<RegionEnum> destinationRegionChoiseBox;
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         // Fetch the list of destinations
         List<DestinationEntity> destinations = destinationRepository.findAll();
+
+        // Get the values of the PaysEnum and convert them to an observable list
+        ObservableList<PaysEnum> paysList = FXCollections.observableArrayList(PaysEnum.values());
+        // Set the items for the ChoiceBox
+        destinationPaysChoiseBox.setItems(paysList);
+        // Get the values of the PaysEnum and convert them to an observable list
+        ObservableList<TypeVoyageEnum> typeVoyageList = FXCollections.observableArrayList(TypeVoyageEnum.values());
+        // Set the items for the ChoiceBox
+        destinationTypeChoiseBox.setItems(typeVoyageList);
+
+        ObservableList<RegionEnum> regionList = FXCollections.observableArrayList(RegionEnum.values());
+        destinationRegionChoiseBox.setItems(regionList);
 
         // Dynamically generate and add destination cards to the VBox
         destinationCardsContainer.setSpacing(10);
@@ -40,6 +66,7 @@ public class AccueilController implements Initializable {
             destinationCard.setFocusTraversable(true);
             destinationCardsContainer.getChildren().add(destinationCard);
         }
+        destinationCardsContainer.setPrefHeight(destinationCardsContainer.getPrefHeight() + 300);
     }
 
     private HBox createDestinationCard(DestinationEntity destination) {
@@ -67,7 +94,7 @@ public class AccueilController implements Initializable {
 
         // Create a Button
         Button detailsButton = new Button("Details");
-        detailsButton.setOnAction(event -> handleDetailsButton(destination)); // Set the method to be called
+        detailsButton.setOnAction(event -> destinationController.viewDestinationDetails(destination)); // Set the method to be called
 
         // Add labels and button to the VBox
         detailsBox.getChildren().addAll(titleLabel, descriptionLabel, countryLabel, datesLabel, capacityLabel, priceLabel, detailsButton);
@@ -94,13 +121,6 @@ public class AccueilController implements Initializable {
 
 
         return card;
-    }
-
-    // The method to be called when the button is clicked
-    private void handleDetailsButton(DestinationEntity destination) {
-        // Implement the logic to handle the button click
-        System.out.println("Button clicked for destination: " + destination);
-        // Add your logic here, such as opening a new window, displaying more details, etc.
     }
 
 }
