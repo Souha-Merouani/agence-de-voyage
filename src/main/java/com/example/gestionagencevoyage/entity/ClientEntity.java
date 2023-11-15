@@ -15,6 +15,11 @@ public class ClientEntity {
     private String numeroTelephone;
     private String email;
     @OneToMany
+    @JoinTable(
+            name = "client_voyage_association",
+            joinColumns = @JoinColumn(name = "client_id"),
+            inverseJoinColumns = @JoinColumn(name = "voyage_id")
+    )
     private List<VoyageEntity> voyageList;
 
     public ClientEntity() {

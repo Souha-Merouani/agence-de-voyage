@@ -26,8 +26,15 @@ public class DestinationEntity {
     private int placesDisponibles;
     private double prixParPersonne;
     @ElementCollection
+    @CollectionTable(name = "destination_images", joinColumns = @JoinColumn(name = "destination_id"))
+    @Column(name = "image")
     private List<String> images;
     @OneToMany
+    @JoinTable(
+            name = "destination_voyage_association",
+            joinColumns = @JoinColumn(name = "destination_id"),
+            inverseJoinColumns = @JoinColumn(name = "voyage_id")
+    )
     private List<VoyageEntity> voyageList;
 
     public DestinationEntity() {
