@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Accordion?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TitledPane?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+<Accordion maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="729.0" prefWidth="1247.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.gestionagencevoyage.controller.VoyageController">
+    <panes>
+        <TitledPane fx:id="clientPane" animated="false" text="Renseigner un Client">
+            <content>
+                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" />
+            </content>
+            <font>
+                <Font size="18.0" />
+            </font>
+            <AnchorPane prefHeight="847.0" prefWidth="786.0">
+                <TableView fx:id="clientList" layoutX="71.0" layoutY="92.0" prefHeight="338.0" prefWidth="1052.0">
+                    <columns>
+                        <TableColumn prefWidth="75.0" text="ID">
+                            <cellValueFactory>
+                                <PropertyValueFactory property="id" />
+                            </cellValueFactory>
+                        </TableColumn>
+                        <TableColumn prefWidth="96.0" text="Nom">
+                            <cellValueFactory>
+                                <PropertyValueFactory property="nom" />
+                            </cellValueFactory>
+                        </TableColumn>
+                        <TableColumn prefWidth="106.0" text="Prénom">
+                            <cellValueFactory>
+                                <PropertyValueFactory property="prenom" />
+                            </cellValueFactory>
+                        </TableColumn>
+                        <TableColumn prefWidth="103.0" text="Adresse">
+                            <cellValueFactory>
+                                <PropertyValueFactory property="adresse" />
+                            </cellValueFactory>
+                        </TableColumn>
+                        <TableColumn prefWidth="118.0" text="Téléphone">
+                            <cellValueFactory>
+                                <PropertyValueFactory property="numeroTelephone" />
+                            </cellValueFactory>
+                        </TableColumn>
+                        <TableColumn prefWidth="119.0" text="Email">
+                            <cellValueFactory>
+                                <PropertyValueFactory property="email" />
+                            </cellValueFactory>
+                        </TableColumn>
+                    </columns>
+                </TableView>
+            </AnchorPane>
+        </TitledPane>
+        <TitledPane animated="false" text="Renseigner une Destination">
+            <content>
+                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" />
+            </content>
+            <font>
+                <Font size="18.0" />
+            </font>
+        </TitledPane>
+        <TitledPane animated="false" text="Ajouter les détails du Voyage">
+            <content>
+                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" />
+            </content>
+            <font>
+                <Font size="18.0" />
+            </font>
+        </TitledPane>
+    </panes>
+</Accordion>

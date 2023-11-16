@@ -27,6 +27,11 @@
                                 <fx:include source="gestion_destination/gestion_destination.fxml" />
                             </content>
                         </Tab>
+                        <Tab id="pane_gestion_voyage" text="Gestion Voyage">
+                            <content>
+                                <fx:include source="gestion_voyage/gestion_voyage.fxml" />
+                            </content>
+                        </Tab>
                     </tabs>
                 </TabPane>
             </children>
