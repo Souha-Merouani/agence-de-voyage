@@ -14,13 +14,6 @@ public class ClientEntity {
     private String adresse;
     private String numeroTelephone;
     private String email;
-    @OneToMany
-    @JoinTable(
-            name = "client_voyage_association",
-            joinColumns = @JoinColumn(name = "client_id"),
-            inverseJoinColumns = @JoinColumn(name = "voyage_id")
-    )
-    private List<VoyageEntity> voyageList;
 
     public ClientEntity() {
     }
@@ -81,14 +74,6 @@ public class ClientEntity {
         this.email = email;
     }
 
-    public List<VoyageEntity> getVoyageList() {
-        return voyageList;
-    }
-
-    public void setVoyageList(List<VoyageEntity> voyageList) {
-        this.voyageList = voyageList;
-    }
-
     @Override
     public String toString() {
         return "ClientEntity{" +
@@ -98,7 +83,6 @@ public class ClientEntity {
                 ", adresse='" + adresse + '\'' +
                 ", numeroTelephone='" + numeroTelephone + '\'' +
                 ", email='" + email + '\'' +
-                ", voyageList=" + voyageList +
                 '}';
     }
 }

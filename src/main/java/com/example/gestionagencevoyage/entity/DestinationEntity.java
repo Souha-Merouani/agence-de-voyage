@@ -2,7 +2,6 @@ package com.example.gestionagencevoyage.entity;
 
 import javax.persistence.*;
 import java.time.LocalDate;
-import java.util.Date;
 import java.util.List;
 
 @Entity
@@ -29,13 +28,6 @@ public class DestinationEntity {
     @CollectionTable(name = "destination_images", joinColumns = @JoinColumn(name = "destination_id"))
     @Column(name = "image")
     private List<String> images;
-    @OneToMany
-    @JoinTable(
-            name = "destination_voyage_association",
-            joinColumns = @JoinColumn(name = "destination_id"),
-            inverseJoinColumns = @JoinColumn(name = "voyage_id")
-    )
-    private List<VoyageEntity> voyageList;
 
     public DestinationEntity() {
     }
@@ -150,14 +142,6 @@ public class DestinationEntity {
         this.prixParPersonne = prixParPersonne;
     }
 
-    public List<VoyageEntity> getVoyageList() {
-        return voyageList;
-    }
-
-    public void setVoyageList(List<VoyageEntity> voyageList) {
-        this.voyageList = voyageList;
-    }
-
     @Override
     public String toString() {
         return "DestinationEntity{" +
@@ -173,7 +157,6 @@ public class DestinationEntity {
                 ", placesDisponibles=" + placesDisponibles +
                 ", prixParPersonne=" + prixParPersonne +
                 ", images=" + images +
-                ", voyageList=" + voyageList +
                 '}';
     }
 }
