@@ -1,5 +1,5 @@
 package com.example.gestionagencevoyage.entity;
 
-public enum Role {
+public enum RoleEnum {
     ADMIN, User;
 }

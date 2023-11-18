@@ -12,15 +12,18 @@ public class EmployerEntity {
     private String username;
     private String password;
     @Enumerated(EnumType.STRING)
-    private Role role;
+    private RoleEnum roleEnum;
+    @Enumerated(EnumType.STRING)
+    private EtatCompte etat;
 
     public EmployerEntity() {
     }
 
-    public EmployerEntity(String username, String password, Role role) {
+    public EmployerEntity(String username, String password, RoleEnum roleEnum, EtatCompte etat) {
         this.username = username;
         this.password = password;
-        this.role = role;
+        this.roleEnum = roleEnum;
+        this.etat = etat;
     }
 
     public long getId() {
@@ -47,21 +50,30 @@ public class EmployerEntity {
         this.password = password;
     }
 
-    public Role getRole() {
-        return role;
+    public RoleEnum getRoleEnum() {
+        return roleEnum;
     }
 
-    public void setRole(Role role) {
-        this.role = role;
+    public void setRoleEnum(RoleEnum roleEnum) {
+        this.roleEnum = roleEnum;
+    }
+
+    public EtatCompte getEtat() {
+        return etat;
+    }
+
+    public void setEtat(EtatCompte etat) {
+        this.etat = etat;
     }
 
     @Override
     public String toString() {
-        return "Employer{" +
+        return "EmployerEntity{" +
                 "id=" + id +
                 ", username='" + username + '\'' +
                 ", password='" + password + '\'' +
-                ", role=" + role +
+                ", roleEnum=" + roleEnum +
+                ", etat=" + etat +
                 '}';
     }
 }
