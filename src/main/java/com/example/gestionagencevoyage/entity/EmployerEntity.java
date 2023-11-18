@@ -9,17 +9,21 @@ public class EmployerEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
+    @Column(nullable = false)
     private String username;
+    @Column(nullable = false)
     private String password;
     @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     private RoleEnum role;
     @Enumerated(EnumType.STRING)
-    private EtatCompte etat;
+    @Column(nullable = false)
+    private EtatCompteEnum etat;
 
     public EmployerEntity() {
     }
 
-    public EmployerEntity(String username, String password, RoleEnum role, EtatCompte etat) {
+    public EmployerEntity(String username, String password, RoleEnum role, EtatCompteEnum etat) {
         this.username = username;
         this.password = password;
         this.role = role;
@@ -58,11 +62,11 @@ public class EmployerEntity {
         this.role = role;
     }
 
-    public EtatCompte getEtat() {
+    public EtatCompteEnum getEtat() {
         return etat;
     }
 
-    public void setEtat(EtatCompte etat) {
+    public void setEtat(EtatCompteEnum etat) {
         this.etat = etat;
     }
 
