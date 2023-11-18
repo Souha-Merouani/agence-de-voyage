@@ -2,7 +2,6 @@ package com.example.gestionagencevoyage.entity;
 
 import javax.persistence.*;
 import java.time.LocalDate;
-import java.util.Date;
 import java.util.List;
 
 @Entity
@@ -12,23 +11,33 @@ public class DestinationEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    @Column(nullable = false)
     private String nom;
+    @Column(nullable = false)
     private String description;
     @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     private PaysEnum pays;
     @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     private RegionEnum region;
     @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     private TypeVoyageEnum typeVoyage;
+    @Column(nullable = false)
     private LocalDate dateDebut;
+    @Column(nullable = false)
     private LocalDate dateFin;
+    @Column(nullable = false)
     private int capacite;
+    @Column(nullable = false)
     private int placesDisponibles;
+    @Column(nullable = false)
     private double prixParPersonne;
     @ElementCollection
+    @CollectionTable(name = "destination_images", joinColumns = @JoinColumn(name = "destination_id"), foreignKey = @ForeignKey(name = "fk_destination"))
+    @Column(name = "image", nullable = false)
     private List<String> images;
-    @OneToMany
-    private List<VoyageEntity> voyageList;
 
     public DestinationEntity() {
     }
@@ -143,14 +152,6 @@ public class DestinationEntity {
         this.prixParPersonne = prixParPersonne;
     }
 
-    public List<VoyageEntity> getVoyageList() {
-        return voyageList;
-    }
-
-    public void setVoyageList(List<VoyageEntity> voyageList) {
-        this.voyageList = voyageList;
-    }
-
     @Override
     public String toString() {
         return "DestinationEntity{" +
@@ -166,7 +167,6 @@ public class DestinationEntity {
                 ", placesDisponibles=" + placesDisponibles +
                 ", prixParPersonne=" + prixParPersonne +
                 ", images=" + images +
-                ", voyageList=" + voyageList +
                 '}';
     }
 }

@@ -386,7 +386,7 @@ public class DestinationController implements Initializable {
      *
      * @param destinationEntity The destination entity to view details for.
      */
-    private void viewDestinationDetails(DestinationEntity destinationEntity) {
+    public void viewDestinationDetails(DestinationEntity destinationEntity) {
         try {
             // Load the destination image carousel FXML file.
             Parent root = GestionVoyageUtils.loadFxml("/gestion_destination/detail_destination.fxml");
@@ -427,6 +427,7 @@ public class DestinationController implements Initializable {
      */
     public void initialize(String[] images) {
         this.images = images;
+        currentImageIndex = 0;
         showImage(currentImageIndex);
     }
 

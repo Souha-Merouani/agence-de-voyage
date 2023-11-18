@@ -9,13 +9,16 @@ public class ClientEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    @Column(nullable = false)
     private String nom;
+    @Column(nullable = false)
     private String prenom;
+    @Column(nullable = false)
     private String adresse;
+    @Column(nullable = false)
     private String numeroTelephone;
+    @Column(nullable = false)
     private String email;
-    @OneToMany
-    private List<VoyageEntity> voyageList;
 
     public ClientEntity() {
     }
@@ -76,14 +79,6 @@ public class ClientEntity {
         this.email = email;
     }
 
-    public List<VoyageEntity> getVoyageList() {
-        return voyageList;
-    }
-
-    public void setVoyageList(List<VoyageEntity> voyageList) {
-        this.voyageList = voyageList;
-    }
-
     @Override
     public String toString() {
         return "ClientEntity{" +
@@ -93,7 +88,6 @@ public class ClientEntity {
                 ", adresse='" + adresse + '\'' +
                 ", numeroTelephone='" + numeroTelephone + '\'' +
                 ", email='" + email + '\'' +
-                ", voyageList=" + voyageList +
                 '}';
     }
 }

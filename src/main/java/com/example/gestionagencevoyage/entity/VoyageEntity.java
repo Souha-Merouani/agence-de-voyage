@@ -12,16 +12,20 @@ public class VoyageEntity {
     private Long id;
 
     @ManyToOne
-    @JoinColumn(name = "client_id")
+    @JoinColumn(name = "client_id", foreignKey = @ForeignKey(name = "fk_client"))
     private ClientEntity client;
 
     @ManyToOne
-    @JoinColumn(name = "destination_id")
+    @JoinColumn(name = "destination_id", foreignKey = @ForeignKey(name = "fk_destination"))
     private DestinationEntity destination;
 
+    @Column(nullable = false)
     private LocalDate dateDepart;
+    @Column(nullable = false)
     private LocalDate dateRetour;
+    @Column(nullable = false)
     private int nombrePersonnes;
+    @Column(nullable = false)
     private double totalAPayer;
 
     public VoyageEntity() {

@@ -13,7 +13,6 @@ class Client {
   + adresse: String
   + numeroTelephone: String
   + email: String
-  - voyageList: List<Voyage>
 }
 
 class Destination {
@@ -29,7 +28,6 @@ class Destination {
   + placesDisponibles: int
   + prixParPersonne: double
   - images: List<String>
-  - voyageList: List<Voyage>
 }
 
 class Voyage {
@@ -40,6 +38,24 @@ class Voyage {
   + dateRetour: LocalDate
   + nombrePersonnes: int
   + totalAPayer: double
+}
+
+class Employer {
+  + id: long
+  + username: string
+  + password: string
+  + role: RoleEnum
+  + etat: EtatCompte
+}
+
+ENUM RoleEnum {
+  ADMIN
+  USER
+}
+
+ENUM EtatCompte {
+    ACTIVE
+    DESACTIVE
 }
 
 ENUM PaysEnum {
@@ -76,5 +92,7 @@ Destination "1" -- "0..*" Voyage : posséde
 Destination "0..*" -- "1" PaysEnum : posséde
 Destination "0..*" -- "1" RegionEnum : posséde
 Destination "0..*" -- "1" TypeVoyageEnum : posséde
+Employer "0..*" -- "1" RoleEnum : posséde
+Employer "0..*" -- "1" EtatCompte : posséde
 
 @enduml

@@ -7,7 +7,7 @@
 <?import javafx.scene.layout.AnchorPane?>
 
 <AnchorPane prefHeight="265.0" prefWidth="903.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.gestionagencevoyage.controller.DestinationController">
-    <Button layoutX="38.0" layoutY="22.0" mnemonicParsing="false" onAction="#openDestinationForm" text="Ajouter une destination" />
+    <Button layoutX="31.0" layoutY="19.0" mnemonicParsing="false" onAction="#openDestinationForm" text="Ajouter une destination" />
     <TableView fx:id="destinationList" layoutX="30.0" layoutY="65.0" prefHeight="200.0" prefWidth="828.0">
         <columns>
             <TableColumn prefWidth="65.33334350585938" text="ID">
@@ -23,6 +23,16 @@
             <TableColumn prefWidth="236.0000457763672" text="Description">
                 <cellValueFactory>
                     <PropertyValueFactory property="description" />
+                </cellValueFactory>
+            </TableColumn>
+            <TableColumn prefWidth="97.0" text="Type">
+                <cellValueFactory>
+                    <PropertyValueFactory property="typeVoyage" />
+                </cellValueFactory>
+            </TableColumn>
+            <TableColumn prefWidth="118.0" text="Pays">
+                <cellValueFactory>
+                    <PropertyValueFactory property="pays" />
                 </cellValueFactory>
             </TableColumn>
         </columns>
