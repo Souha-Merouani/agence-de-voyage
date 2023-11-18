@@ -8,6 +8,7 @@ import com.example.gestionagencevoyage.repository.DestinationRepository;
 import com.example.gestionagencevoyage.repository.VoyageRepository;
 import com.example.gestionagencevoyage.utils.ActionColumnUtil;
 import com.example.gestionagencevoyage.utils.GestionVoyageUtils;
+import javafx.beans.property.SimpleStringProperty;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -28,9 +29,6 @@ import java.util.ResourceBundle;
 @Component
 public class VoyageController implements Initializable {
 
-    public DatePicker dateDepart;
-    public DatePicker dateRetour;
-    public TextField nbrPersonne;
     @Autowired
     private VoyageRepository voyageRepository;
     @Autowired
@@ -39,12 +37,25 @@ public class VoyageController implements Initializable {
     private DestinationRepository destinationRepository;
     private ClientEntity selectedClient = null;
     private DestinationEntity selectedDestination = null;
-
-    @FXML
-    private TableView<ClientEntity> clientList;
+    private boolean isConfigureActionColumn = false;
 
     @FXML
     public TableView<DestinationEntity> destinationList;
+    @FXML
+    private TableView<ClientEntity> clientList;
+    @FXML
+    public TableView<VoyageEntity> voyageTable;
+    @FXML
+    private TableColumn<VoyageEntity, String> clientColumn;
+    @FXML
+    private TableColumn<VoyageEntity, String> destinationColumn;
+    @FXML
+    public DatePicker dateDepart;
+    @FXML
+    public DatePicker dateRetour;
+    @FXML
+    public TextField nbrPersonne;
+
 
     private Stage voyageFormStage;
 
@@ -58,6 +69,54 @@ public class VoyageController implements Initializable {
             configureSelectColumnDestinationList();
             loadAllDestinations();
         }
+        if (!isConfigureActionColumn) {
+            configureActionColumn();
+            isConfigureActionColumn = true;
+        }
+        loadAllVoyages();
+    }
+
+    /**
+     * Configures the action column for the Voyage list.
+     */
+    private void configureActionColumn() {
+        // Create and configure an action column with callbacks for detail, edit, and delete actions.
+        TableColumn<VoyageEntity, Void> actionColumn = ActionColumnUtil.create("Action", new ActionColumnUtil.ActionCallback<VoyageEntity>() {
+            @Override
+            public void onDetail(VoyageEntity item) {
+                viewVoyageDetails(item);
+            }
+
+            @Override
+            public void onEdit(VoyageEntity item) {
+                openEditVoyageForm(item);
+            }
+
+            @Override
+            public void onDelete(VoyageEntity item) {
+                deleteVoyage(item);
+            }
+        });
+
+        voyageTable.getColumns().add(actionColumn);
+    }
+
+    private void deleteVoyage(VoyageEntity item) {
+        voyageRepository.delete(item);
+        loadAllVoyages();
+    }
+
+    private void openEditVoyageForm(VoyageEntity item) {
+    }
+
+    private void viewVoyageDetails(VoyageEntity item) {
+    }
+
+    private void loadAllVoyages() {
+        List<VoyageEntity> voyages = voyageRepository.findAll();
+        voyageTable.getItems().setAll(voyages);
+        clientColumn.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getClient().getNom()));
+        destinationColumn.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getDestination().getNom()));
     }
 
     public void ajouterVoyage(ActionEvent actionEvent) throws IOException {
@@ -106,6 +165,7 @@ public class VoyageController implements Initializable {
         if (voyageFormStage != null) {
             voyageFormStage.close();
         }
+        loadAllVoyages();
     }
 
     private void configureSelectColumnClientList() {
