@@ -2,7 +2,7 @@
 
 ## Diagramme de class
 
-![Diagramme de class](https://gitlab.com/remilayanis/gestion-agence-de-voyage/-/blob/develope/rapport/diagramme_de_class.png?ref_type=heads "Diagramme de class")
+![Diagramme de class](https://gitlab.com/remilayanis/gestion-agence-de-voyage/-/raw/develope/rapport/diagramme_de_class.png?ref_type=heads "Diagramme de class")
 
 
 ## Modèle relationnel de données
