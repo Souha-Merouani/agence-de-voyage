@@ -13,10 +13,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.DatePicker;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -34,7 +31,6 @@ public class VoyageController implements Initializable {
     public DatePicker dateDepart;
     public DatePicker dateRetour;
     public TextField nbrPersonne;
-    public TextField totalAPayer;
     @Autowired
     private VoyageRepository voyageRepository;
     @Autowired
@@ -76,9 +72,8 @@ public class VoyageController implements Initializable {
     }
 
     public void addTrip(ActionEvent actionEvent) {
-        // Check if both client and destination are selected
-        if (selectedClient == null || selectedDestination == null) {
-            // Display an error message or handle the case where either client or destination is not selected
+
+        if (!validateTrip()) {
             return;
         }
 
@@ -86,6 +81,7 @@ public class VoyageController implements Initializable {
         LocalDate departureDate = dateDepart.getValue();
         LocalDate returnDate = dateRetour.getValue();
         int numberOfPersons = Integer.parseInt(nbrPersonne.getText());
+
 
         // Update placesDisponibles in the selected destination
         selectedDestination.setPlacesDisponibles(selectedDestination.getPlacesDisponibles() - numberOfPersons);
@@ -159,6 +155,85 @@ public class VoyageController implements Initializable {
 
     private void handleSelectDestination(DestinationEntity item) {
         selectedDestination = item;
+    }
+
+    private boolean validateTrip() {
+        // Vérifier si le client et la destination sont sélectionnés
+        if (selectedClient == null || selectedDestination == null) {
+            showAlert("Erreur", "Veuillez sélectionner à la fois un client et une destination.");
+            return false;
+        }
+
+        // Vérifier si la date de départ est renseignée
+        LocalDate departureDate = dateDepart.getValue();
+        if (departureDate == null) {
+            showAlert("Erreur de date", "Veuillez renseigner la date de départ.");
+            return false;
+        }
+
+        // Vérifier si la date de retour est renseignée
+        LocalDate returnDate = dateRetour.getValue();
+        if (returnDate == null) {
+            showAlert("Erreur de date", "Veuillez renseigner la date de retour.");
+            return false;
+        }
+
+        // Vérifier si le nombre de personnes est renseigné
+        String numberOfPersonsText = nbrPersonne.getText();
+        if (numberOfPersonsText == null || numberOfPersonsText.trim().isEmpty()) {
+            showAlert("Erreur de saisie", "Veuillez renseigner le nombre de personnes.");
+            return false;
+        }
+
+        // Vérifier le format du nombre de personnes
+        int numberOfPersons;
+        try {
+            numberOfPersons = Integer.parseInt(numberOfPersonsText);
+        } catch (NumberFormatException e) {
+            showAlert("Erreur de saisie", "Veuillez entrer un nombre valide pour le nombre de personnes.");
+            return false;
+        }
+
+        // Vérifier si le nombre de personnes est supérieur à zéro
+        if (numberOfPersons <= 0) {
+            showAlert("Erreur de saisie", "Le nombre de personnes doit être supérieur à zéro.");
+            return false;
+        }
+
+        // Vérifier la date de départ par rapport à la date de début de la destination
+        if (departureDate.isBefore(selectedDestination.getDateDebut())) {
+            showAlert("Erreur de date", "La date de départ doit être après ou égale à la date de début de la destination (" +
+                    selectedDestination.getDateDebut() + ").");
+            return false;
+        }
+
+        // Vérifier la date de retour par rapport à la date de fin de la destination
+        if (returnDate.isAfter(selectedDestination.getDateFin())) {
+            showAlert("Erreur de date", "La date de retour doit être avant ou égale à la date de fin de la destination (" +
+                    selectedDestination.getDateFin() + ").");
+            return false;
+        }
+
+        // Vérifier le nombre de personnes par rapport aux places disponibles de la destination
+        if (numberOfPersons > selectedDestination.getPlacesDisponibles()) {
+            showAlert("Erreur de capacité", "Le nombre de personnes ne peut pas dépasser les places disponibles de la destination (" +
+                    selectedDestination.getPlacesDisponibles() + ").");
+            return false;
+        }
+
+        // Return true if all validations pass
+        return true;
+    }
+
+    private void showAlert(String title, String contentText) {
+        // Créer et configurer une alerte
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(contentText);
+
+        // Afficher l'alerte
+        alert.showAndWait();
     }
 
 

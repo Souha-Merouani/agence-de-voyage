@@ -102,8 +102,7 @@
                <children>
                   <DatePicker fx:id="dateDepart" layoutX="185.0" layoutY="75.0" promptText="Date de départ" />
                   <DatePicker fx:id="dateRetour" layoutX="576.0" layoutY="75.0" promptText="Date de retour" />
-                  <TextField fx:id="nbrPersonne" layoutX="185.0" layoutY="164.0" prefHeight="29.0" prefWidth="195.0" promptText="Nombre de personnes" />
-                  <TextField fx:id="totalAPayer" editable="false" layoutX="576.0" layoutY="164.0" prefHeight="29.0" prefWidth="195.0" promptText="Total à payer" />
+                  <TextField fx:id="nbrPersonne" layoutX="379.0" layoutY="160.0" prefHeight="29.0" prefWidth="195.0" promptText="Nombre de personnes" />
                   <Button layoutX="445.0" layoutY="306.0" mnemonicParsing="false" onAction="#addTrip" text="Ajouter" />
                </children></AnchorPane>
             </content>
