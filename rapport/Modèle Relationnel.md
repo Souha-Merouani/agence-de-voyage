@@ -1,6 +1,29 @@
-## Modèle de Base de Données pour une Agence de Voyages
+# Diagramme de class et Modèle relationnel de données
 
-Ces scripts SQL définissent la structure de plusieurs tables liées entre elles pour une application de gestion de voyages.
+## Diagramme de class
+
+![Diagramme de class](https://gitlab.com/remilayanis/gestion-agence-de-voyage/-/blob/develope/rapport/diagramme_de_class.png?ref_type=heads "Diagramme de class")
+
+
+## Modèle relationnel de données
+
+Le modèle relationnel proposé comprend les tables "client," "destination," "employer," "destination_images," et "voyage," formant une base de données pour la gestion de voyages.
+Les clés primaires et étrangères sont utilisées pour établir des liens entre ces tables, assurant une organisation structurée des informations relatives aux clients, destinations, employés et voyages.
+Ce modèle offre une fondation solide pour le stockage cohérent et la récupération efficace des données liées au domaine du voyage.
+
+* **client**( **id**, adresse, email, nom, numero_telephone, prenom )
+
+* **destination**( **id**, capacite, date_debut, date_fin, description, nom, pays, places_disponibles, prix_par_personne, region, type_voyage )
+
+* **employer**( **id**, etat, password, role, username )
+
+* **voyage**( **id**, date_depart, date_retour, nombre_personnes, totalapayer, **#client_id**, **#destination_id** )
+
+# Modèle de Base de Données pour une Agence de Voyages
+
+## Création de la base de données 
+
+Ces scripts SQL définissent la structure de plusieurs tables liées entre elles pour notre application de gestion de voyages.
 Voici une description de chaque table :
 
 ### Table "client" :
@@ -122,3 +145,54 @@ CREATE TABLE voyage (
 ```
  
 Ces tables offrent une base solide pour la gestion des clients, des employés, des destinations et des voyages au sein de l'agence de voyages. Les clés étrangères établissent des liens entre les différentes entités, permettant une organisation structurée des données.
+
+## Ajouter un Voyage
+
+La requête SQL suivante permet d'ajouter un nouveau voyage à la base de données de l'agence de voyages, en spécifiant les informations essentielles telles que la date de départ, la date de retour, le nombre de personnes, le montant total à payer, l'ID du client et l'ID de la destination.
+
+```sql
+INSERT INTO voyage (date_depart, date_retour, nombre_personnes, totalapayer, client_id, destination_id) 
+VALUES ('?', '?', ?, ?, ?, ?);
+```
+
+<div style="page-break-after: always;"></div>
+
+
+## Rechercher une destination par Critères
+
+La requête SQL suivante permet de rechercher les informations d'une destination dans la base de données de l'agence de voyages en se basant sur des critères précis tels que le nom, le pays, la région et le type de voyage.
+
+```sql
+SELECT *
+FROM destination
+WHERE nom = '?' AND pays = '?' AND region = '?' AND type_voyage = '?';
+```
+
+## Rechercher les voyages d'un client
+
+La requête SQL suivante permet de récupérer tous les voyages d'un client en se basant sur l'identifiant unique (ID) du client.
+
+```sql
+SELECT *
+FROM voyage
+WHERE client_id = [id_client];
+```
+
+## Mise à Jour des Informations d'un Employé
+
+La requête SQL ci-dessous permet de mettre à jour les informations d'un employé dans la base de données de l'agence de voyages en se basant sur l'identifiant unique (ID) de l'employé.
+
+```sql
+UPDATE employer
+SET etat = '?', password = '?', role = '?', username = '?'
+WHERE id = ?;
+```
+
+## Suppression de Client par ID
+
+La requête SQL ci-dessous permet de supprimer de manière précise un client par son identifiant.
+
+```sql
+DELETE FROM client
+WHERE id = ?;
+```
