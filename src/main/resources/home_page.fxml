@@ -5,31 +5,39 @@
 <?import javafx.scene.control.TabPane?>
 <?import javafx.scene.layout.AnchorPane?>
 
-<SplitPane dividerPositions="0.09045226130653267" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" orientation="VERTICAL" prefHeight="462.0" prefWidth="902.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.gestionagencevoyage.controller.HomePageController">
+<SplitPane dividerPositions="0.09045226130653267" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity"
+           minWidth="-Infinity" orientation="VERTICAL" prefHeight="462.0" prefWidth="902.0"
+           xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.example.gestionagencevoyage.controller.HomePageController">
     <items>
-        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="100.0" prefWidth="160.0" />
+        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="100.0" prefWidth="160.0"/>
         <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="429.0" prefWidth="900.0">
             <children>
                 <TabPane prefHeight="415.0" prefWidth="1000.0" tabClosingPolicy="UNAVAILABLE">
                     <tabs>
-                  <Tab text="Accueil">
-                    <content>
-                        <fx:include source="gestion_accueil/gestion_accueil.fxml" />
-                    </content>
-                  </Tab>
+                        <Tab text="Accueil">
+                            <content>
+                                <fx:include source="gestion_accueil/gestion_accueil.fxml"/>
+                            </content>
+                        </Tab>
                         <Tab id="pane_gestion_client" text="Gestion Client">
                             <content>
-                                <fx:include source="gestion_client/gestion_client.fxml" />
+                                <fx:include source="gestion_client/gestion_client.fxml"/>
                             </content>
                         </Tab>
                         <Tab id="pane_gestion_destination" text="Gestion Destination">
                             <content>
-                                <fx:include source="gestion_destination/gestion_destination.fxml" />
+                                <fx:include source="gestion_destination/gestion_destination.fxml"/>
                             </content>
                         </Tab>
                         <Tab id="pane_gestion_voyage" text="Gestion Voyage">
                             <content>
-                                <fx:include source="gestion_voyage/gestion_voyage.fxml" />
+                                <fx:include source="gestion_voyage/gestion_voyage.fxml"/>
+                            </content>
+                        </Tab>
+                        <Tab id="pane_gestion_employer" text="Gestion Employer">
+                            <content>
+                                <fx:include source="gestion_employer/gestion_employer.fxml"/>
                             </content>
                         </Tab>
                     </tabs>
