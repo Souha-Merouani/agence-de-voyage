@@ -41,7 +41,7 @@
             <plugin>
                 <groupId>com.akathist.maven.plugins.launch4j</groupId>
                 <artifactId>launch4j-maven-plugin</artifactId>
-                <version>1.7.25</version> <!-- Check for the latest version on Maven Central -->
+                <version>1.7.25</version>
                 <executions>
                     <execution>
                         <id>l4j-clui</id>
