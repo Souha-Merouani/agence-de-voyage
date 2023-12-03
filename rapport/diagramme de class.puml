@@ -92,7 +92,9 @@ Destination "1" -- "0..*" Voyage : posséde
 Destination "0..*" -- "1" PaysEnum : posséde
 Destination "0..*" -- "1" RegionEnum : posséde
 Destination "0..*" -- "1" TypeVoyageEnum : posséde
+
 Employer "0..*" -- "1" RoleEnum : posséde
 Employer "0..*" -- "1" EtatCompte : posséde
+
 
 @enduml
