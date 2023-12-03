@@ -47,7 +47,6 @@ public class AuthController {
             // Show the new stage
             authStage.show();
         } else {
-            System.out.println("Authentication failed");
             showAlert("Authentication failed", "Vous n'êtes pas autorisé.");
         }
     }
