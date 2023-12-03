@@ -15,7 +15,7 @@ public class HomePageController {
 
 
     public static void loadView(Stage stage) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(HomePageController.class.getResource("/home_page.fxml")));
+        FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(HomePageController.class.getResource("/auth.fxml")));
         fxmlLoader.setControllerFactory(GestionAgenceVoyageApp.getConfigurableApplicationContext()::getBean);
         Parent view = fxmlLoader.load();
         stage.setScene(new Scene(view));
