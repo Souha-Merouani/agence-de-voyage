@@ -13,6 +13,9 @@ class Client {
   + adresse: String
   + numeroTelephone: String
   + email: String
+  -{method} void Ajouter()
+  -{method} void modifier()
+  -{method} void supprimer()
 }
 
 class Destination {
@@ -28,6 +31,9 @@ class Destination {
   + placesDisponibles: int
   + prixParPersonne: double
   - images: List<String>
+  -{method} void Ajouter()
+  -{method} void modifier()
+  -{method} void supprimer()
 }
 
 class Voyage {
@@ -38,6 +44,9 @@ class Voyage {
   + dateRetour: LocalDate
   + nombrePersonnes: int
   + totalAPayer: double
+  -{method} void Ajouter()
+  -{method} void modifier()
+  -{method} void supprimer()
 }
 
 class Employer {
@@ -46,6 +55,9 @@ class Employer {
   + password: string
   + role: RoleEnum
   + etat: EtatCompte
+  -{method} void Ajouter()
+  -{method} void modifier()
+  -{method} void supprimer()
 }
 
 ENUM RoleEnum {

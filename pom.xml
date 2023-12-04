@@ -63,6 +63,7 @@
                             <jre>
                                 <minVersion>1.8.0</minVersion>
                                 <maxVersion>1.9.0</maxVersion>
+                                <path>C:\Users\remil\.jdks\corretto-1.8.0_392</path>
                             </jre>
                         </configuration>
                     </execution>
