@@ -15,6 +15,7 @@ import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.scene.text.Text;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,6 +23,7 @@ import org.springframework.stereotype.Component;
 
 import java.io.IOException;
 import java.net.URL;
+import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.ResourceBundle;
@@ -29,6 +31,13 @@ import java.util.ResourceBundle;
 @Component
 public class VoyageController implements Initializable {
 
+    public Text detailClient;
+    public Text detailDestination;
+    public Text detailDateDepart;
+    public Text detailDateRetour;
+    public Text detailNombrePersonne;
+    public Text detailTotalPayer;
+    public Button btnVoyageFermer;
     @Autowired
     private VoyageRepository voyageRepository;
     @Autowired
@@ -110,6 +119,29 @@ public class VoyageController implements Initializable {
     }
 
     private void viewVoyageDetails(VoyageEntity item) {
+        try {
+            // Load the detailed client view FXML file.
+            Parent root = GestionVoyageUtils.loadFxml("/gestion_voyage/detailVoyage.fxml");
+
+            // Create a new stage for displaying client details.
+            Stage detailsStage = new Stage();
+            detailsStage.initModality(Modality.WINDOW_MODAL);
+            detailsStage.initOwner(clientList.getScene().getWindow());
+            detailsStage.setTitle("Détails du Voyage");
+
+            // Set the details in the view.
+            detailClient.setText(item.getClient().getNom());
+            detailDestination.setText(item.getDestination().getNom());
+
+
+
+            // Define the action to close the details stage.
+            btnVoyageFermer.setOnAction(event -> detailsStage.close());
+            detailsStage.setScene(new Scene(root));
+            detailsStage.showAndWait();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     private void loadAllVoyages() {

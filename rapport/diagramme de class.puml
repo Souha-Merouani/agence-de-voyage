@@ -7,20 +7,20 @@ skin rose
 title Diagramme de classe [Gestion Agence de Voyage]
 
 class Client {
-  + id: Long
-  + nom: String
-  + prenom: String
-  + adresse: String
-  + numeroTelephone: String
-  + email: String
-  -{method} void Ajouter()
-  -{method} void modifier()
-  -{method} void supprimer()
+  + id_client: Long
+  + nom_client: String
+  + prenom_client: String
+  + adresse_client: String
+  + numeroTelephone_client: String
+  + email_client: String
+  -{method} void AjouterClient()
+  -{method} void modifierClient()
+  -{method} void supprimerClient()
 }
 
 class Destination {
-  + id: Long
-  + nom: String
+  + id_destination: Long
+  + nom_destination: String
   + description: String
   + pays: PaysEnum
   + region: RegionEnum
@@ -31,82 +31,46 @@ class Destination {
   + placesDisponibles: int
   + prixParPersonne: double
   - images: List<String>
-  -{method} void Ajouter()
-  -{method} void modifier()
-  -{method} void supprimer()
+  -{method} void AjouterDestination()
+  -{method} void modifierDestination()
+  -{method} void supprimerDestination()
 }
 
 class Voyage {
-  + id: Long
+  + id_voyage: Long
   - client: Client
   - destination: Destination
+  - employe:Employer
   + dateDepart: LocalDate
   + dateRetour: LocalDate
   + nombrePersonnes: int
   + totalAPayer: double
-  -{method} void Ajouter()
-  -{method} void modifier()
-  -{method} void supprimer()
+  -{method} void AjouterVoyage()
+  -{method} void modifierVoyage()
+  -{method} void supprimerVoyage()
 }
 
 class Employer {
-  + id: long
+  + id_employe: long
   + username: string
   + password: string
   + role: RoleEnum
   + etat: EtatCompte
-  -{method} void Ajouter()
-  -{method} void modifier()
-  -{method} void supprimer()
+  -{method} void AjouterEmploye()
+  -{method} void modifierEmploye()
+  -{method} void supprimerEmploye()
 }
 
-ENUM RoleEnum {
-  ADMIN
-  USER
-}
 
-ENUM EtatCompte {
-    ACTIVE
-    DESACTIVE
-}
 
-ENUM PaysEnum {
-  FRANCE, ALLEMAGNE, ESPAGNE,
-  ITALIE, GRECE, ETATS_UNIS,
-  CANADA, MEXIQUE, COSTA_RICA,
-  JAMAIQUE, BRESIL, ARGENTINE,
-  PEROU, CHILI, COLOMBIE,
-  CHINE, JAPON, INDE,
-  THAILANDE, COREE_DU_SUD, ALGERIE,
-  KENYA, AFRIQUE_DU_SUD, NIGERIA,
-  EGYPTE, AUSTRALIE, NOUVELLE_ZELANDE,
-  FIJI, PAPUA_NOUVELLE_GUINEE, VANUATU,
-  ARABIE_SAOUDITE, EMIRATS_ARABES_UNIS, TURQUIE,
-  IRAN, JAMAIQUE_CARAIBES, BAHAMAS,
-  REPUBLIQUE_DOMINICAINE, CUBA, TRINITE_ET_TOBAGO,
-  COSTA_RICA_CENTRAL, NICARAGUA, GUATEMALA,
-  BELIZE, HONDURAS, ANTARCTIQUE;
-}
 
-ENUM RegionEnum {
-  EUROPE, AMERIQUE_DU_NORD, AMERIQUE_DU_SUD,
-  ASIE, AFRIQUE, OCEANIE,
-  MOYEN_ORIENT, CARAIBES, AMERIQUE_CENTRALE,
-  ANTARCTIQUE;
-}
 
-ENUM TypeVoyageEnum {
-  AVENTURE, PLAGE, CULTURE, AFFAIRES, AUTRE;
-}
+Client "1..*" -- "0..*" Voyage : effectue
+Destination "0..*" -- "1" Voyage : associée
+Employer "0..*" -- "0..*" Voyage : resèrve
 
-Client "1" -- "0..*" Voyage : posséde
-Destination "1" -- "0..*" Voyage : posséde
-Destination "0..*" -- "1" PaysEnum : posséde
-Destination "0..*" -- "1" RegionEnum : posséde
-Destination "0..*" -- "1" TypeVoyageEnum : posséde
 
-Employer "0..*" -- "1" RoleEnum : posséde
-Employer "0..*" -- "1" EtatCompte : posséde
+
 
 
 @enduml

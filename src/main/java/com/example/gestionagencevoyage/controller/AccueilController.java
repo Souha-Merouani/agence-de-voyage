@@ -30,11 +30,13 @@ import java.util.stream.Collectors;
 
 @Component
 public class AccueilController implements Initializable {
+    //Autowired means the function is existed
 
     @Autowired
     private DestinationRepository destinationRepository;
     @Autowired
     private DestinationController destinationController;
+    //VBox creat me the vertical box which contains the elements of selection
     @FXML
     private VBox destinationCardsContainer;
     @FXML
@@ -43,6 +45,7 @@ public class AccueilController implements Initializable {
     public ChoiceBox<PaysEnum> destinationPaysChoiseBox;
     @FXML
     public ChoiceBox<RegionEnum> destinationRegionChoiseBox;
+    //datepicker is the calender on javafx
     @FXML
     public DatePicker destinationDateDebutDatePicker;
     @FXML
@@ -58,7 +61,7 @@ public class AccueilController implements Initializable {
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        // Fetch the list of destinations
+        // recuperer toute mes distination a partir de la BDD
         List<DestinationEntity> destinations = destinationRepository.findAll();
 
         // Initialize observable lists
@@ -66,17 +69,18 @@ public class AccueilController implements Initializable {
         typeVoyageList = FXCollections.observableArrayList(TypeVoyageEnum.values());
         regionList = FXCollections.observableArrayList(RegionEnum.values());
 
-        // Set the items for the ChoiceBox
+        // Set the items for the ChoiceBox(list deroulante)
         destinationPaysChoiseBox.setItems(paysList);
         destinationTypeChoiseBox.setItems(typeVoyageList);
         destinationRegionChoiseBox.setItems(regionList);
 
-        // Generate and add destination cards to the VBox
+        // generate my destination cards with capacitities price... to the VBox
         getCard(destinations);
     }
 
     private void getCard(List<DestinationEntity> destinations) {
         destinationCardsContainer.setSpacing(10);
+        //creationg my cards using HBox to order it horizontally
 
         destinations.forEach(destination -> {
             HBox destinationCard = createDestinationCard(destination);
@@ -88,7 +92,7 @@ public class AccueilController implements Initializable {
     }
 
     private HBox createDestinationCard(DestinationEntity destination) {
-        // Create an HBox for the destination card
+        // Create an HBox(boite horizontale) for the destination card
         HBox card = new HBox(20); // Adjust spacing as needed
 
         // Create an ImageView for the destination image

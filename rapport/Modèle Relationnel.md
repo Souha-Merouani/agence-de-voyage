@@ -2,7 +2,7 @@
 
 ## Diagramme de class
 
-![Diagramme de class](https://gitlab.com/remilayanis/gestion-agence-de-voyage/-/raw/develope/rapport/diagramme_de_class.png?ref_type=heads "Diagramme de class")
+![Diagramme de class](https://i.ibb.co/x8xCbwQ/diagramme-final.png")
 
 ## Modèle relationnel de données
 
@@ -10,13 +10,13 @@ Le modèle relationnel proposé comprend les tables **client**, **destination**,
 Les clés primaires et étrangères sont utilisées pour établir des liens entre ces tables, assurant une organisation structurée des informations relatives aux clients, destinations, employés et voyages.
 Ce modèle offre une fondation solide pour le stockage cohérent et la récupération efficace des données liées au domaine du voyage.
 
-* **client**( **id**, adresse, email, nom, numero_telephone, prenom )
+* **client**( **id_client**, adresse_client, email_client, nom_client, numero_telephone_client, prenom_client )
 
-* **destination**( **id**, capacite, date_debut, date_fin, description, nom, pays, places_disponibles, prix_par_personne, region, type_voyage )
+* **destination**( **id_destination**, capacite, date_debut, date_fin, description, nom_destination, pays, places_disponibles, prix_par_personne, region, type_voyage )
 
-* **employer**( **id**, etat, password, role, username )
+* **employer**( **id_employe**, etat, password, role, username )
 
-* **voyage**( **id**, date_depart, date_retour, nombre_personnes, totalapayer, **#client_id**, **#destination_id** )
+* **voyage**( **id_voyage**, date_depart, date_retour, nombre_personnes, totalapayer, **#client_id**, **#destination_id**, **#employe_id** )
 
 <div style="page-break-after: always;"></div>
 
@@ -126,6 +126,7 @@ CREATE TABLE destination_images (
     * ***totalapayer :*** Montant total à payer pour le voyage.
     * ***client_id :*** Identifiant du client associé au voyage (clé étrangère faisant référence à la table "client").
     * ***destination_id :*** Identifiant de la destination associée au voyage (clé étrangère faisant référence à la table "destination").
+    * ***employe_id:***Identifiant d'employé associé au voyage(clé étrangèere faisant référence à la table "employe").
 
 ```sql
 CREATE TABLE voyage (
@@ -138,6 +139,7 @@ CREATE TABLE voyage (
     destination_id int8 NULL,
     CONSTRAINT fk_client FOREIGN KEY (client_id) REFERENCES client(id),
     CONSTRAINT fk_destination FOREIGN KEY (destination_id) REFERENCES destination(id)
+    CONSTRAINT fk_employe FOREIGN KEY (employe_id) REFERENCES employe(id),
 );
 ```
  

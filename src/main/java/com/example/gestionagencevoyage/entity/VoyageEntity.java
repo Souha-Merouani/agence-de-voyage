@@ -109,4 +109,6 @@ public class VoyageEntity {
                 ", totalAPayer=" + totalAPayer +
                 '}';
     }
+
+
 }
